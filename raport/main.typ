@@ -14,57 +14,75 @@
   paper: "a4",
   margin: (top: 2.3cm, bottom: 2.3cm, left: 2.5cm, right: 2.5cm),
   numbering: "1",
-  footer: context align(center)[#text(size: 9.5pt, fill: black)[#counter(page).display()]],
+  footer: context align(center)[#text(size: 10pt, fill: black)[#counter(page).display()]],
 )
 #counter(page).update(1)
 
 #outline(title: text(size: 15pt, weight: "bold")[Spis treści], indent: 1.5em, depth: 2)
 
-#pagebreak()
-
 // ==================== 1. WSTĘP ====================
 = Wstęp
 
-Niniejsze opracowanie dokumentuje projekt zaliczeniowy z przedmiotu *Testowanie i jakość oprogramowania*, zrealizowany na kierunku Informatyka (specjalność Technologie internetowe i mobilne) w Wyższej Szkole Informatyki i Zarządzania w Rzeszowie. Jako obiekt badań wybraliśmy oficjalny serwis ofertowy *Centrum Studiów Podyplomowych WSIiZ* działający pod adresem `https://podyplomowe.wsiz.edu.pl/`.
+Niniejsze opracowanie stanowi dokumentację projektu zaliczeniowego z przedmiotu *Testowanie i jakość oprogramowania*, zrealizowanego na kierunku Informatyka (specjalność Technologie internetowe i mobilne) w Wyższej Szkole Informatyki i Zarządzania w Rzeszowie. Jako obiekt badań wybraliśmy działający produkcyjnie serwis ofertowy *Centrum Studiów Podyplomowych WSIiZ*, dostępny pod adresem `https://podyplomowe.wsiz.edu.pl/`.
 
-Głównym celem pracy była praktyczna ocena jakości technicznej działającej aplikacji webowej w czterech obszarach: poprawności podstawowych funkcji użytkownika, dostępności cyfrowej i bezpieczeństwa nagłówków HTTP, czasu odpowiedzi serwera oraz szybkości renderowania po stronie przeglądarki (Core Web Vitals). Na podstawie zebranych danych wskazaliśmy konkretne przyczyny spowolnień i uchybień oraz opracowaliśmy priorytetową listę działań naprawczych możliwych do wdrożenia przez zespół administracyjny uczelni.
+Wybór tego portalu nie był przypadkowy. W odróżnieniu od prostych stron informacyjnych, serwis CSP WSIiZ pełni funkcję katalogu usług edukacyjnych oraz narzędzia wspierającego rekrutację. Osoby zainteresowane studiami podyplomowymi lub szkoleniami przeglądają go zarówno z komputerów biurowych, jak i z telefonów w sieci komórkowej. Strona łączy w sobie kilka różnych typów widoków: stronę główną z dużymi sekcjami graficznymi, interaktywny katalog kierunków z dynamicznymi filtrami AJAX, szczegółowe opisy programów zajęć z rozwijanymi sekcjami, bardzo rozbudowany wykaz wykładowców oraz dział aktualności. Takie zróżnicowanie pozwala zaobserwować typowe problemy występujące w rozbudowanych wdrożeniach systemu WordPress.
 
-Wszystkie pomiary przeprowadziliśmy w sposób nieinwazyjny. Świadomie zrezygnowaliśmy z testów obciążeniowych i przeciążeniowych oraz z wysyłania formularzy rekrutacyjnych lub kontaktowych, aby nie zakłócać pracy produkcyjnego serwera uczelni. W teście czasu odpowiedzi serwera żądania HTTPS wysyłaliśmy pojedynczo z półtorasekundowym odstępem między kolejnymi próbami.
+Głównym celem projektu była rzetelna ocena jakości technicznej serwisu oparta na powtarzalnych pomiarach, bez odwoływania się do subiektywnych wrażeń. Pracę podzieliliśmy na cztery obszary badawcze: poprawność podstawowych funkcji użytkownika (testy E2E), dostępność cyfrową wraz z bezpieczeństwem nagłówków HTTP, czas odpowiedzi serwera z uwzględnieniem buforowania oraz szybkość renderowania po stronie przeglądarki według metryk Core Web Vitals. Na tej podstawie sformułowaliśmy cztery pytania badawcze:
+
++ Czy warstwa serwerowa utrzymuje czas odpowiedzi (TTFB) poniżej 600 ms na wszystkich typowych podstronach, zarówno w domyślnej konfiguracji, jak i po ominięciu pamięci podręcznej?
++ Który czynnik najsilniej wydłuża ładowanie pierwszego ekranu na telefonach: wykonywanie skryptów JavaScript, rozmiar plików graficznych czy opóźnione wyświetlanie elementów zewnętrznych?
++ Czy podstawowe interakcje (menu mobilne, filtrowanie katalogu kierunków, wyszukiwarka, rozwijanie programu studiów) oraz podstawowe mechanizmy ochronne HTTP działają poprawnie?
++ Jak portal wypada w ocenie dostępności cyfrowej WCAG 2.1, dobrych praktyk oraz podstawowych wymogów SEO?
+
+Ze względu na fakt, że portal działa w produkcyjnej infrastrukturze uczelni, wszystkie badania zaprojektowaliśmy jako ściśle nieinwazyjne. Zrezygnowaliśmy z testów obciążeniowych i przeciążeniowych, a także z operacji zapisu danych (formularzy kontaktowych i zgłoszeniowych). W badaniu czasu odpowiedzi serwera kolejne żądania HTTPS wysyłaliśmy pojedynczo z półtorasekundowym odstępem, aby nie obciążać serwera WWW ani zapory aplikacyjnej.
+
+Dokument ma następującą strukturę. W rozdziale 2 opisujemy architekturę techniczną portalu, dobrane podstrony, plan badań oraz własne narzędzie pomiarowe. Rozdział 3 zawiera wyniki testów funkcjonalnych E2E, pomiarów interaktywności INP, analizę błędów HTTP 404, brakujących nagłówków bezpieczeństwa oraz audytu dostępności i SEO. Rozdział 4 poświęcony jest wydajności warstwy serwerowej i działaniu pamięci podręcznej WP Rocket oraz przeglądarki. W rozdziale 5 przedstawiamy wyniki Core Web Vitals, fazy LCP, strukturę zasobów, złożoność drzewa DOM oraz bilans reguł SLA. Rozdział 6 zawiera uporządkowany wykaz uchybień wraz z gotowymi wskazówkami wdrożeniowymi, a rozdział 7 podsumowuje wyniki i ograniczenia pracy. Szczegółowe tabele pomiarowe dla wszystkich 56 wariantów zebraliśmy w załączniku 1.
 
 // ==================== 2. PRZEDMIOT BADAŃ ====================
 = Przedmiot badań i środowisko pomiarowe
 
-== Charakterystyka serwisu Centrum Studiów Podyplomowych
+== Architektura techniczna serwisu CSP WSIiZ
 
-Portal CSP WSIiZ pełni rolę informacyjnego i ofertowego katalogu studiów podyplomowych oraz szkoleń. Użytkownicy korzystają z niego głównie w trybie odczytu: przeglądają stronę główną, filtrują katalog kierunków według kategorii i formy studiów, czytają opisy programów zajęć, sprawdzają sylwetki wykładowców oraz przeglądają aktualności i zasady rekrutacji.
+Rozpoznanie techniczne przeprowadziliśmy metodą czarnej skrzynki na podstawie nagłówków odpowiedzi HTTP, treści dokumentów HTML oraz zarejestrowanych archiwów ruchu sieciowego HAR. Poniżej zestawiamy główne warstwy tworzące badany portal:
 
-Inspekcja nagłówków HTTP, dokumentów HTML oraz zapisanych archiwów HAR pozwoliła określić architekturę techniczną serwisu. Witryna działa na serwerze *Apache* z pełną obsługą protokołu *HTTP/2* dla zasobów własnych i kompresją `gzip`. Warstwa aplikacji opiera się na systemie *WordPress* z motywem potomnym `oceanwp-child` oraz wtyczką *Toolset* (Views / Blocks) odpowiedzialną za dynamiczne filtrowanie listy kierunków przez AJAX. Za buforowanie stron odpowiada *WP Rocket* (w stopce HTML buforowanych dokumentów pojawia się znacznik `Debug: cached@`), a na stronach ładują się ponadto usługi zewnętrzne: system zgód *Cookiebot*, *Google Tag Manager* (`GTM-TBX4Q5M`), *Google Analytics 4*, skrypty reklamowe Google Ads oraz czcionki *Google Fonts* pobierane po protokole HTTP/3.
+- *Serwer WWW i warstwa transportowa.* Odpowiedzi HTTP zawierają nagłówek `Server: Apache`. W przeciwieństwie do starszych podportali uczelni, serwer poprawnie negocjuje protokół *HTTP/2* (`h2`) dla wszystkich zasobów ładowanych z domeny `podyplomowe.wsiz.edu.pl`. Multipleksowanie zapytań na jednym połączeniu TCP eliminuje wąskie gardło limitu sześciu równoległych połączeń charakterystyczne dla HTTP/1.1. Wszystkie zasoby tekstowe powyżej 1 KB są kompresowane przy użyciu `gzip`.
+- *System CMS i szablon.* Serwis zbudowano na platformie *WordPress* z motywem potomnym `oceanwp-child` opartym na popularnym motywie OceanWP. Za budowanie widoków katalogu kierunków, dynamiczne filtrowanie oraz układ części podstron odpowiada pakiet *Toolset* (moduły Views i Blocks).
+- *Pamięć podręczna.* Po stronie serwera działa wtyczka *WP Rocket*, która zapisuje wygenerowane przez PHP strony jako statyczne pliki HTML i wstawia w stopce dokumentu komentarz `Debug: cached@<znacznik>`. Wtyczka zajmuje się także minifikacją części arkuszy stylów i skryptów oraz leniwym ładowaniem obrazów tła (atrybuty `data-rocket-lazy-bg-*`).
+- *Usługi zewnętrzne i skrypty śledzące.* Na każdej badanej podstronie ładowane są zasoby firm trzecich: system zarządzania zgodami na pliki cookies *Cookiebot* (`consent.cookiebot.com`), *Google Tag Manager* (kontener `GTM-TBX4Q5M`), *Google Analytics 4*, skrypty reklamowe Google Ads oraz czcionki *Google Fonts* (`fonts.googleapis.com` i `fonts.gstatic.com`, serwowane po protokole HTTP/3).
 
-== Zakres i plan badań
+== Charakterystyka wytypowanych podstron i plan eksperymentu
 
-Aby nie ograniczać oceny wyłącznie do strony głównej, objęliśmy pomiarami siedem różnych szablonów portalu: stronę główną (`/`), katalog kierunków A-Z (`/studia-podyplomowe-lista-a-z/`), dział tematyczny Informatyka (`/kategoria-studiow/informatyka/`), kartę pojedynczego kierunku (`/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/`), wykaz kadry (`/kadra-trenerzy/`), listę aktualności (`/aktualnosci/`) oraz stronę rekrutacji (`/rekrutacja/`). W badaniu czasu odpowiedzi serwera uwzględniliśmy dodatkowo dwa dynamiczne adresy: wyszukiwarkę (`/?s=informatyka`) oraz punkt końcowy REST API (`/wp-json/wp/v2/posts?per_page=5`).
+Testowanie wyłącznie strony głównej często daje fałszywy obraz stanu całej witryny, ponieważ strony katalogowe, szczegółowe i listy osób korzystają z innych szablonów i zapytań do bazy danych. Do pomiarów wytypowaliśmy więc siedem reprezentatywnych widoków:
 
-Prace podzieliliśmy na sześć niezależnych modułów badawczych, których zakres i progi oceny zebraliśmy w tabeli 1.
++ *Strona główna* (`/`): wizytówka portalu z rozbudowaną sekcją otwierającą, zdjęciem głównym (hero), blokami informacyjnymi i karuzelą.
++ *Katalog kierunków A-Z* (`/studia-podyplomowe-lista-a-z/`): kluczowy widok ofertowy z filtrami kategorii, formy studiów oraz terminu rozpoczęcia zajęć obsługiwanymi bez przeładowania przez AJAX (Toolset).
++ *Dział tematyczny Informatyka* (`/kategoria-studiow/informatyka/`): przykład archiwum taksonomii grupującego kierunki z jednej dziedziny.
++ *Opis kierunku* (`/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/`): szczegółowa karta pojedynczego kierunku z nagłówkiem oraz rozwijaną sekcją programu studiów.
++ *Kadra i trenerzy* (`/kadra-trenerzy/`): bardzo rozbudowany wykaz wykładowców i praktyków zawierający dziesiątki kart ze zdjęciami i opisami.
++ *Aktualności* (`/aktualnosci/`): standardowe archiwum wpisów prezentujące bieżące wydarzenia i komunikaty.
++ *Rekrutacja* (`/rekrutacja/`): strona informacyjna z zasadami zapisów oraz dużym tłem graficznym w górnej części ekranu.
+
+W sondzie czasu odpowiedzi serwera uwzględniliśmy dodatkowo dwa adresy dynamiczne, których z definicji nie można w pełni statycznie buforować: wyszukiwarkę (`/?s=informatyka`) oraz punkt końcowy REST API WordPressa (`/wp-json/wp/v2/posts?per_page=5`). Pełny plan prac oraz progi akceptacji dla poszczególnych obszarów przedstawia tabela 1.
 
 #figure(
   kind: table,
   caption: [Plan badań i przyjęte kryteria oceny],
   table(
-    columns: (24%, 44%, 32%),
+    columns: (23%, 44%, 33%),
     align: (left, left, left),
     [*Obszar badania*], [*Zakres i liczba pomiarów*], [*Przyjęte kryterium*],
     [Testy funkcjonalne E2E], [6 przypadków (`TF-1` do `TF-6`) w przeglądarce headless oraz 10 sesji interakcji (INP)], [poprawne działanie funkcji; INP <= 200 ms],
     [Dostępność i SEO], [audyt 7 podstron w profilu komputerowym (WCAG 2.1, dobre praktyki, SEO)], [wynik >= 90 pkt w każdej kategorii],
-    [Czas odpowiedzi serwera], [160 pojedynczych żądań HTTPS (10 z cache, 10 bez cache na podstronę + 2 adresy dynamiczne)], [TTFB <= 600 ms (krytyczny > 1000 ms)],
+    [Czas odpowiedzi serwera], [160 pojedynczych żądań HTTPS (10 z cache, 10 bez cache na podstronę oraz 2 adresy dynamiczne)], [TTFB <= 600 ms (krytyczny > 1000 ms)],
     [Core Web Vitals], [56 kombinacji (7 podstron x 8 scenariuszy) po 3 serie, łącznie 168 raportów Lighthouse], [LCP <= 2,5 s; FCP <= 1,8 s; TBT <= 200 ms; CLS <= 0,10; Score >= 90],
     [Ruch sieciowy i DOM], [7 archiwów HAR po przewinięciu strony, protokoły, obrazy, nagłówki ochronne, węzły DOM], [limit <= 1500 węzłów DOM; formaty WebP/AVIF; komplet nagłówków],
     [Weryfikacja SLA], [automatyczne sprawdzenie 196 reguł na podstawie zebranych median], [brak błędów krytycznych (`FAIL`)],
   )
 ) <tab:plan>
 
-== Autorskie narzędzie pomiarowe i stanowisko testowe
+== Projekt autorskiego narzędzia pomiarowego i stanowisko testowe
 
-Na potrzeby projektu przygotowaliśmy własny pakiet skryptów w Node.js (moduły ES) sterowany wspólnym interfejsem wiersza poleceń `src/cli.js`. Konfigurację podstron, scenariuszy i progów oceny wydzieliliśmy do pliku `src/settings.js`, a poszczególne typy badań umieściliśmy w sześciu osobnych modułach katalogu `src/suites/` (rysunek 1).
+Wszystkie eksperymenty wykonaliśmy za pomocą własnego pakietu skryptów napisanego w języku JavaScript (Node.js, moduły ES). Wspólna konfiguracja znajduje się w pliku `src/settings.js`, dzięki czemu zmiana listy podstron lub progów oceny automatycznie obejmuje wszystkie moduły. Poszczególne testy uruchamiane są przez jednolity punkt wejścia `src/cli.js` (rysunek 1).
 
 #figure(
   kind: image,
@@ -72,23 +90,82 @@ Na potrzeby projektu przygotowaliśmy własny pakiet skryptów w Node.js (moduł
   image("wykresy/schemat_narzedzia.svg", width: 99%),
 ) <rys:schemat>
 
-Wszystkie pomiary, zestawienia liczbowe i wykresy prezentowane w dalszej części pracy pochodzą z badań własnych przeprowadzonych 19 grudnia 2026 r. na jednym komputerze z systemem Windows 11 (`win32 10.0.26200`), w środowisku Node.js `v26.13.0`, z wykorzystaniem przeglądarki Microsoft Edge 159 w trybie `headless=new` (silnik Chromium) oraz narzędzi Lighthouse `12.8.2` i `puppeteer-core`. Zmierzone obciążenie maszyny pomiarowej odpowiadało wskaźnikowi `BenchmarkIndex = 5532,0`. Wykresy wykonaliśmy w Pythonie (`matplotlib`) jako grafikę wektorową SVG. Kod źródłowy narzędzia, surowe wyniki w formatach JSON/CSV/HAR oraz źródło niniejszego raportu udostępniliśmy w publicznym repozytorium `https://github.com/KonradButtermilk/podyplomowe-wsiz-perf-tests`.
+W badaniu Lighthouse wykorzystaliśmy osiem scenariuszy łączących typ urządzenia, ograniczenia sieciowe oraz stan pamięci podręcznej przeglądarki i serwera:
+
+- *Smartfon LTE*: ekran 412x823 px, spowolnienie procesora x4, opóźnienie RTT 150 ms, przepustowość 1,6 Mb/s, zimny cache;
+- *Smartfon 3G*: ekran 412x823 px, spowolnienie procesora x4, opóźnienie RTT 300 ms, przepustowość 700 kb/s, zimny cache;
+- *Komputer (10 Mb/s)*: ekran 1350x940 px, brak spowolnienia procesora, RTT 40 ms, przepustowość 10 Mb/s, zimny cache;
+- *Komputer (pełne łącze)*: ekran 1350x940 px, pomiar bez sztucznego ograniczania sieci i CPU;
+- *Smartfon LTE (powrót)* i *Komputer (powrót)*: ponowne odwiedziny poprzedzone przebiegiem przygotowawczym napełniającym pamięć podręczną przeglądarki;
+- *Smartfon LTE (bez cache)* i *Komputer (bez cache)*: wymuszenie ominięcia WP Rocket przez dodanie unikalnego parametru `?nocache=<znacznik>`.
+
+Dla każdej z 56 kombinacji wykonaliśmy trzy niezależne przebiegi (łącznie 168 raportów JSON) i wyznaczyliśmy medianę, aby ograniczyć wpływ chwilowych wahań sieci. Dodatkowo w module `cwv-benchmark.js` zaimplementowaliśmy odczyt czterech faz LCP z audytu `largest-contentful-paint-element`, co pozwoliło dokładnie rozdzielić czas oczekiwania na serwer od pobierania obrazu i opóźnienia renderowania (listing 1).
+
+#figure(
+  kind: raw,
+  caption: [Ekstrakcja czterech symulowanych faz LCP z raportu Lighthouse (`src/suites/cwv-benchmark.js`)],
+  ```js
+  function readLcpPhases(lhr) {
+    const legacy = lhr.audits?.['largest-contentful-paint-element']?.details?.items ?? [];
+    for (const block of legacy) {
+      if (!Array.isArray(block.items)) continue;
+      const rows = block.items.filter((x) => x.timing !== undefined);
+      if (!rows.length) continue;
+      const pick = (re) => roundTo(rows.find((x) => re.test(String(x.phase ?? '')))?.timing ?? null, 1);
+      return {
+        ttfb: pick(/ttfb|first byte/i),
+        loadDelay: pick(/load delay/i),
+        loadTime: pick(/load time|duration/i),
+        renderDelay: pick(/render delay/i),
+      };
+    }
+    return { ttfb: null, loadDelay: null, loadTime: null, renderDelay: null };
+  }
+  ```
+) <lst:lcp>
+
+Wszystkie pomiary, zestawienia liczbowe i wykresy prezentowane w dalszej części pracy pochodzą z badań własnych przeprowadzonych 19 grudnia 2026 r. na komputerze z systemem Windows 11 (`win32 10.0.26200`), w środowisku Node.js `v26.13.0`, z przeglądarką Microsoft Edge 159 w trybie `headless=new` (silnik Chromium) oraz bibliotekami Lighthouse `12.8.2` i `puppeteer-core`. Zmierzony wskaźnik wydajności maszyny testowej wyniósł `BenchmarkIndex = 5532,0`. Wykresy wykonaliśmy w Pythonie (`matplotlib`) w formacie wektorowym SVG. Kod źródłowy narzędzia, surowe dane pomiarowe oraz źródło niniejszego dokumentu znajdują się w repozytorium `https://github.com/KonradButtermilk/podyplomowe-wsiz-perf-tests`.
 
 // ==================== 3. FUNKCJONALNOŚĆ, WCAG I BEZPIECZEŃSTWO ====================
 = Weryfikacja funkcjonalna, dostępność cyfrowa i bezpieczeństwo HTTP
 
-== Wyniki testów funkcjonalnych E2E oraz interaktywność
+== Przebieg i wyniki automatycznych testów funkcjonalnych E2E
 
-Ocenę serwisu rozpoczęliśmy od sprawdzenia, czy podstawowe elementy nawigacji i interakcji działają poprawnie z perspektywy użytkownika. Przy użyciu modułu `functional-e2e.js` uruchomiliśmy sześć automatycznych przypadków testowych (`TF-1` do `TF-6`) na żywym portalu (tabela 2).
+Ocenę serwisu rozpoczęliśmy od sprawdzenia, czy podstawowe funkcje dostępne dla kandydata na studia działają zgodnie z przeznaczeniem. Przy użyciu biblioteki `puppeteer-core` napisaliśmy moduł `src/suites/functional-e2e.js`, który uruchamia sześć automatycznych przypadków testowych (`TF-1` do `TF-6`) i mierzy czas wykonania każdego kroku. Fragment odpowiedzialny za testowanie filtra AJAX oraz wykrywanie błędnych żądań graficznych pokazuje listing 2.
+
+#figure(
+  kind: raw,
+  caption: [Fragment testu filtra Toolset AJAX i kontroli obrazów (`src/suites/functional-e2e.js`)],
+  ```js
+  // TF-2: Filtrowanie katalogu A-Z (Toolset AJAX)
+  const sel = document.querySelector('#wpv-kategoria-studiow-v1');
+  const countLinks = () => document.querySelectorAll('a[href*="/studia-podyplomowe/"]').length;
+  const before = countLinks();
+  const itOpt = [...sel.options].find((o) => /informatyk/i.test(o.textContent || ''));
+  sel.value = itOpt.value;
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 2200));
+  const after = countLinks();
+
+  // TF-5: Przechwytywanie odpowiedzi HTTP >= 400 dla obrazów
+  page.on('response', (res) => {
+    if (res.request().resourceType() === 'image' && res.status() >= 400) {
+      badImgs.push(`${res.status()} ${res.url().replace(SITE_ORIGIN, '')}`);
+    }
+  });
+  ```
+) <lst:e2e>
+
+Zbiorcze wyniki wszystkich sześciu przypadków testowych zebraliśmy w tabeli 2. Trzy testy zakończyły się wynikiem pozytywnym (`PASS`), a trzy ujawniły rzeczywiste problemy (`FAIL`).
 
 #figure(
   kind: table,
   caption: [Wyniki automatycznych testów funkcjonalnych i kontrolnych],
   table(
-    columns: (9%, 29%, 10%, 11%, 41%),
+    columns: (9%, 28%, 10%, 11%, 42%),
     align: (left, left, center, right, left),
     [*Kod*], [*Przypadek testowy*], [*Wynik*], [*Czas*], [*Zaobserwowane zachowanie*],
-    [`TF-1`], [Menu mobilne (Mega Menu)], [*FAIL*], [1141 ms], [`aria-expanded`: `false` -> `false` po kliknięciu],
+    [`TF-1`], [Menu mobilne (Mega Menu)], [*FAIL*], [1141 ms], [`aria-expanded`: `false` -> `false` po pierwszym kliknięciu],
     [`TF-2`], [Filtr AJAX katalogu A-Z], [PASS], [3505 ms], [Kategoria „Informatyka”: liczba linków 47 -> 13],
     [`TF-3`], [Wyszukiwarka `/?s=informatyka`], [PASS], [1411 ms], [HTTP 200, 88 pasujących elementów na stronie],
     [`TF-4`], [Akordeon programu studiów], [PASS], [2034 ms], [Sekcja `#container_program`: 0 px -> 4207 px],
@@ -97,27 +174,34 @@ Ocenę serwisu rozpoczęliśmy od sprawdzenia, czy podstawowe elementy nawigacji
   )
 ) <tab:e2e>
 
-Połowa przypadków testowych zakończyła się wynikiem pozytywnym. Filtrowanie katalogu kierunków (`TF-2`) bez przeładowania strony poprawnie ograniczyło listę odnośników z 47 do 13 dla wybranej kategorii „Informatyka”. Wyszukiwarka (`TF-3`) zwróciła poprawną stronę wyników z 88 pasującymi elementami, a przycisk na karcie kierunku (`TF-4`) rozwinął ukrytą sekcję programu zajęć do pełnej wysokości 4207 px.
+Pozytywnie wypadły wszystkie testy związane z przeglądaniem oferty. Dynamiczny filtr w katalogu kierunków (`TF-2`) bez przeładowania strony poprawnie zawęził liczbę odnośników do kierunków z 47 do 13 dla wybranej kategorii „Informatyka”. Wyszukiwarka pełnotekstowa (`TF-3`) odpowiedziała kodem HTTP 200 i zwróciła 88 pasujących elementów. Z kolei na karcie kierunku *Cyberbezpieczeństwo systemów informatycznych* (`TF-4`) przycisk rozwijający program zajęć poprawnie otworzył kontener `#container_program`, zwiększając jego wysokość z 0 px do 4207 px.
 
-Nie powiódł się test `TF-1`: na ekranie mobilnym `412x823 px` pierwsze kliknięcie przycisku otwierającego menu nie zmieniło atrybutu `aria-expanded`. W codziennym użyciu może to oznaczać konieczność ponownego dotknięcia ikony lub chwilową przeszkodę w postaci okna zgód ładowanego nad treścią.
+Test `TF-1` zakończył się niepowodzeniem: w widoku mobilnym `412x823 px` pierwsze kliknięcie w przycisk menu (`button[aria-controls="mega-menu-main_menu"]`) nie spowodowało zmiany atrybutu `aria-expanded`. Przyczyną może być warstwa okna zgód Cookiebot ładowana ponad nawigacją lub opóźniona inicjalizacja skryptu obsługującego menu. Z perspektywy użytkownika telefonu oznacza to konieczność sprawdzenia zachowania nawigacji w realnym urządzeniu.
 
-W osobnych dziesięciu scenariuszach interakcji *User Flows* (5 dla smartfona LTE i 5 dla komputera `1350x940 px`) zbadaliśmy opóźnienie reakcji na działania użytkownika (*INP*). We wszystkich sesjach zawierających kliknięcie zmierzona wartość pozostała na bardzo niskim poziomie: *17,0 ms* na stronie głównej (smartfon LTE), *33,8 ms* podczas rozwijania programu kierunku (smartfon LTE) oraz *35,7 ms* w analogicznym teście na komputerze. Czas blokowania wątku głównego podczas interakcji nie przekroczył *2 ms*. Oznacza to, że po załadowaniu dokumentu interfejs reaguje sprawnie i bez odczuwalnych przycięć.
+Uzupełnieniem testów funkcjonalnych było dziesięć sesji *User Flows* (5 dla profilu mobilnego LTE oraz 5 dla poprawnego profilu komputerowego `1350x940 px`). W sesjach zawierających kliknięcia zmierzone opóźnienie reakcji *INP* wyniosło: *17,0 ms* podczas pierwszej wizyty na stronie głównej (smartfon LTE), *33,8 ms* podczas rozwijania programu kierunku (smartfon LTE) oraz *35,7 ms* w analogicznym scenariuszu na komputerze. Czas blokowania wątku głównego (*TBT*) nie przekroczył w tych interakcjach *2 ms*, co potwierdza bardzo dobrą płynność obsługi interfejsu po jego załadowaniu.
 
-== Błędne odwołania HTTP 404, `wp-cron` oraz nagłówki ochronne
+== Analiza defektów HTTP 404, wyzwalania `wp-cron` oraz braków w nagłówkach ochronnych
 
-Test `TF-5` wykrył powtarzalny błąd konfiguracyjny obecny na *każdej z siedmiu badanych podstron*. W kodzie szablonu trzy adresy plików graficznych zostały wpisane bez schematu `https://`, przez co przeglądarka traktuje nazwę domeny jak katalog względny i wysyła żądania pod nieistniejące ścieżki:
+Test `TF-5` oraz późniejsza analiza plików HAR ujawniły powtarzalny błąd wdrożeniowy występujący na *każdej z siedmiu badanych podstron*. Trzy odwołania do ikon w szablonie zostały zapisane bez schematu `https://`. W konsekwencji przeglądarka traktuje nazwę hosta jak nazwę podkatalogu i wysyła żądania pod błędne adresy z podwojoną domeną:
 
-- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png` (HTTP 404, ok. 85 KB),
-- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png` (HTTP 404, ok. 85 KB),
-- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png` (HTTP 404, ok. 85 KB).
+- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png` (HTTP 404, ok. 85 KB HTML),
+- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png` (HTTP 404, ok. 85 KB HTML),
+- `.../podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png` (HTTP 404, ok. 85 KB HTML).
 
-Zamiast lekkich ikon serwer odsyła pełne strony błędu HTML o łącznej wadze około *250 KB na każdej odsłonie*. Co więcej, w jednym z tych błędnych żądań pojawił się parametr `?doing_wp_cron=...`, co oznacza, że harmonogram zadań WordPressa uruchamia się synchronicznie podczas zwykłych odwiedzin użytkowników zamiast działać jako zadanie systemowe po stronie serwera.
+Zamiast plików graficznych o wadze kilku kilobajtów serwer generuje trzy pełne strony błędu WordPressa, co marnuje około *250 KB* transferu na każdej odsłonie i zaśmieca konsolę błędów przeglądarki. Dodatkowo w adresie żądania `Vector1.png` pojawił się parametr `?doing_wp_cron=...`. Oznacza to, że harmonogram zadań WordPressa (`WP-Cron`) nie jest wyłączony z ruchu publicznego i bywa uruchamiany synchronicznie przez zwykłe wizyty użytkowników, co obciąża interpreter PHP i wydłuża czas odpowiedzi.
 
-Równie istotnym uchybieniem jest wynik testu `TF-6`. Serwer nie zwraca czterech podstawowych nagłówków bezpieczeństwa: `Strict-Transport-Security` (HSTS), `X-Content-Type-Options`, `X-Frame-Options` oraz `Content-Security-Policy`. Dodatkowa inspekcja przeprowadzona w module `network-inspector.js` potwierdziła ponadto brak nagłówków `Referrer-Policy` i `Permissions-Policy`. Ich włączenie nie wymaga ingerencji w treść stron i stanowi prosty sposób ograniczenia ryzyka ataków typu clickjacking czy MIME sniffing.
+W teście `TF-6` sprawdziliśmy obecność czterech podstawowych nagłówków ochronnych HTTP rekomendowanych przez projekt OWASP [7]. Żaden z nich nie był zwracany przez serwer. Audyt `network-inspector.js` potwierdził brak dwóch kolejnych nagłówków. Łącznie na badanym portalu brakuje sześciu mechanizmów zabezpieczających po stronie przeglądarki:
 
-== Dostępność cyfrowa WCAG 2.1, dobre praktyki i SEO
+- `Strict-Transport-Security` (HSTS): wymusza łączenie się wyłącznie po HTTPS i chroni przed atakami typu SSL stripping.
+- `Content-Security-Policy` (CSP): ogranicza dozwolone źródła skryptów, stylów i zasobów zewnętrznych, zmniejszając skutki ewentualnych podatności XSS.
+- `X-Frame-Options`: zapobiega osadzaniu witryny w ramce `<iframe>` na obcej domenie (ochrona przed clickjackingiem).
+- `X-Content-Type-Options`: wartość `nosniff` blokuje zgadywanie typu MIME przez przeglądarkę.
+- `Referrer-Policy`: ogranicza zakres adresu przekazywanego w nagłówku `Referer` przy przejściu na zewnętrzne serwisy.
+- `Permissions-Policy`: pozwala jawnie zablokować dostęp skryptów firm trzecich do wrażliwych API przeglądarki (kamera, mikrofon, geolokalizacja).
 
-Zestawienie ocen jakościowych uzyskanych w profilu komputerowym Lighthouse dla wszystkich siedmiu podstron przedstawia rysunek 2. Średnia ocen wyniosła *85,9 pkt* dla dostępności cyfrowej (WCAG), *96,0 pkt* dla dobrych praktyk oraz *88,0 pkt* dla SEO.
+== Audyt dostępności cyfrowej WCAG 2.1, dobrych praktyk oraz SEO
+
+Dla wszystkich siedmiu podstron przeprowadziliśmy w profilu komputerowym audyt trzech dodatkowych kategorii Lighthouse: dostępności cyfrowej (opartej na wybranych regułach WCAG 2.1 [6]), dobrych praktyk oraz SEO. Wyniki zestawiliśmy na rysunku 2 obok oceny wydajności.
 
 #figure(
   kind: image,
@@ -125,14 +209,47 @@ Zestawienie ocen jakościowych uzyskanych w profilu komputerowym Lighthouse dla 
   image("wykresy/oceny_jakosci.svg", width: 97%),
 ) <rys:jakosc>
 
-W przypadku dostępności żadna podstrona nie osiągnęła progu 90 pkt (wyniki od 83 do 89 pkt). Powtarzające się uwagi dotyczą braku atrybutów `alt` przy części obrazów, obecności przycisków i linków ikonowych bez czytelnej nazwy dla czytników ekranu, niewystarczającego kontrastu wybranych napisów oraz nieprawidłowego użycia ról ARIA. W kategorii *Dobre praktyki* (96 pkt na każdej podstronie) punkty odejmowane są głównie za błędy rejestrowane w konsoli przeglądarki, wywoływane przez wspomniane wyżej żądania HTTP 404. W zakresie SEO najwyżej oceniono stronę główną, katalog kierunków oraz rekrutację (po 92 pkt), natomiast pozostałe cztery podstrony uzyskały po 85 pkt, przede wszystkim ze względu na brakujące opisy alternatywne grafik.
+Średnie oceny wyniosły *85,9 pkt* dla dostępności cyfrowej, *96,0 pkt* dla dobrych praktyk oraz *88,0 pkt* dla SEO. Choć nie są to wyniki krytyczne, żadna z badanych podstron nie przekroczyła progu 90 pkt w kategorii dostępności (rozpiętość od 83 do 89 pkt). Analiza szczegółowych raportów wskazuje na kilka powtarzających się barier:
 
-// ==================== 4. WYDAJNOŚĆ ====================
-= Badania wydajnościowe warstwy serwerowej i klienckiej
+- *Brak opisów alternatywnych grafik (`image-alt`)*: wykryto na wszystkich 7 podstronach; utrudnia to korzystanie z portalu osobom używającym czytników ekranu i jednocześnie obniża ocenę SEO.
+- *Nieopisane przyciski i linki (`button-name`, `link-name`)*: występują głównie w nawigacji, elementach społecznościowych i przełącznikach na stronie głównej.
+- *Niewystarczający kontrast tekstu (`color-contrast`)*: powtarza się na każdej z siedmiu podstron, najczęściej przy napisach umieszczonych na zdjęciach w tle lub jasnych etykietach.
+- *Błędy formularzy, nagłówków i ról ARIA*: na katalogu kierunków A-Z oraz stronie kadry pola filtrów nie mają przypisanych dostępnych etykiet (`select-name`), na katalogu A-Z i opisie kierunku zaburzono hierarchię nagłówków (`heading-order`), a na stronie głównej zastosowano nieprawidłową rolę ARIA (`aria-allowed-role`). Na stronie kadry odnotowano ponadto zbyt małe pola dotykowe części odnośników (`target-size`).
 
-== Czas odpowiedzi serwera i skuteczność WP Rocket
+W kategorii *Dobre praktyki* wszystkie siedem podstron uzyskało identyczną ocenę *96 pkt*. Jedyne powtarzające się potrącenie dotyczy błędów logowanych w konsoli przeglądarki, których głównym źródłem są opisane wcześniej odpowiedzi HTTP 404. W kategorii *SEO* trzy podstrony (`strona-glowna`, `katalog-kierunkow`, `rekrutacja`) uzyskały *92 pkt*, a pozostałe cztery po *85 pkt* z uwagi na brakujące atrybuty `alt` przy obrazach.
 
-Badanie czasu do otrzymania pierwszego bajtu odpowiedzi (TTFB) przeprowadziliśmy modułem `backend-probe.js`, wysyłając po 10 pojedynczych żądań HTTPS dla zwykłego adresu oraz dla adresu z parametrem `?nocache=<znacznik>`, który wymusza ominięcie pamięci podręcznej WP Rocket (rysunek 3). Czas obejmował pełne zestawienie połączenia (DNS, TCP, TLS) aż do odbioru pierwszych nagłówków.
+// ==================== 4. WYDAJNOŚĆ SERWEROWA ====================
+= Badania wydajnościowe warstwy serwerowej i buforowania
+
+== Pomiar faz połączenia HTTPS i czasu odpowiedzi TTFB
+
+Aby oddzielić szybkość serwera WWW od zachowania przeglądarki, przygotowaliśmy sondę `src/suites/backend-probe.js` wykorzystującą standardowe moduły `node:https` oraz `node:zlib`. Każde żądanie wykonywaliśmy na świeżym połączeniu TCP/TLS (`agent: false`), rejestrując moment rozwiązania DNS, nawiązania TCP, zakończenia negocjacji TLS oraz otrzymania pierwszych nagłówków odpowiedzi (TTFB). Ponieważ serwer przesyła dokumenty z kompresją `gzip`, skrypt dekompresuje treść przed sprawdzeniem komentarza `Debug: cached@` wstawianego przez wtyczkę WP Rocket (listing 3).
+
+#figure(
+  kind: raw,
+  caption: [Pomiar faz połączenia HTTPS i weryfikacja znacznika WP Rocket (`src/suites/backend-probe.js`)],
+  ```js
+  const req = https.get(targetUrl, { agent: false, headers: { 'Accept-Encoding': 'gzip' } }, (res) => {
+    timing.ttfb = elapsed();
+    const parts = [];
+    res.on('data', (chunk) => parts.push(chunk));
+    res.on('end', () => {
+      const raw = Buffer.concat(parts);
+      const enc = String(res.headers['content-encoding'] ?? '').toLowerCase();
+      const html = enc === 'gzip' ? zlib.gunzipSync(raw).toString('utf8') : raw.toString('utf8');
+      const cacheStamp = /WP Rocket.*?Debug:\s*cached@(\d+)/i.exec(html);
+      resolve({ ttfbMs: roundTo(timing.ttfb, 2), wpRocketCached: Boolean(cacheStamp) });
+    });
+  });
+  req.on('socket', (sock) => {
+    sock.on('lookup', () => (timing.dns = elapsed()));
+    sock.on('connect', () => (timing.tcp = elapsed()));
+    sock.on('secureConnect', () => (timing.tls = elapsed()));
+  });
+  ```
+) <lst:probe>
+
+Dla każdej z siedmiu podstron wykonaliśmy po 10 żądań na zwykły adres oraz po 10 żądań z unikalnym parametrem `?nocache=<znacznik>`, który zmusza WordPressa do wygenerowania strony przez PHP i bazę danych. Dodatkowo zbadaliśmy wyszukiwarkę (`/?s=informatyka`) oraz punkt końcowy REST API (`/wp-json/wp/v2/posts?per_page=5`), uzyskując łącznie *160 pomiarów*. Rozkład median oraz krotność spowolnienia po ominięciu pamięci podręcznej pokazuje rysunek 3.
 
 #figure(
   kind: image,
@@ -140,15 +257,26 @@ Badanie czasu do otrzymania pierwszego bajtu odpowiedzi (TTFB) przeprowadziliśm
   image("wykresy/ttfb_serwer.svg", width: 99%),
 ) <rys:ttfb>
 
-Sześć z siedmiu podstron korzysta z pamięci podręcznej WP Rocket (10 na 10 trafień) i odpowiada w bardzo krótkim czasie: mediana TTFB wynosi od *43,0 ms* (rekrutacja) do *50,7 ms* (wykaz kadry), przy 95. percentylu nieprzekraczającym *64,4 ms*. Jedynym wyjątkiem jest podstrona *Aktualności*, gdzie żadne z dziesięciu żądań nie zostało obsłużone z cache (`0/10`). Jej mediana TTFB wynosi *674,7 ms* (95. percentyl: 808,5 ms), co oznacza przekroczenie przyjętego progu 600 ms przy każdej wizycie.
+Na sześciu podstronach objętych pamięcią podręczną WP Rocket wszystkie 10 na 10 prób trafiło w gotową kopię statyczną HTML. Mediana TTFB wyniosła od *43,0 ms* na stronie rekrutacji (zakres 34,8 do 48,6 ms) do *50,7 ms* na wykazie kadry (zakres 48,6 do 53,8 ms). Na żadnym z tych widoków 95. percentyl nie przekroczył *64,4 ms*. Jest to bardzo dobry wynik, z dużym zapasem spełniający kryterium 600 ms.
 
-Po wymuszonym ominięciu pamięci podręcznej każda badana podstrona przekracza próg 600 ms. Na pięciu standardowych widokach czas odpowiedzi wydłuża się od *14,4 razy* (rekrutacja: 617,5 ms) do *21,5 razy* (katalog kierunków: 990,1 ms). Wyszukiwarka (`/?s=informatyka`) odpowiadała w *677,5 ms* (mediana), a REST API w *616,6 ms*.
+== Anomalie buforowania: brak cache na Aktualnościach i koszt generowania Kadry
 
-Najbardziej wrażliwa na brak buforowania jest strona *Kadra i trenerzy*: po ominięciu WP Rocket mediana TTFB rośnie aż *74,8-krotnie*, z *50,7 ms* do *3794,0 ms* (95. percentyl: *4746,8 ms*). Podczas serii bez cache oraz na niebuforowanych Aktualnościach pojawiały się też sporadyczne przekierowania HTTP 302 trwające ok. 460 do 614 ms. Pokazuje to, że po każdym czyszczeniu cache lub zmianie treści pierwszy odwiedzający stronę kadry musi czekać na dokument niemal cztery sekundy.
+Zupełnie inaczej zachowują się dwa przypadki wyłamujące się ze schematu. Pierwszym jest podstrona *Aktualności*, na której żadne z dziesięciu żądań pod zwykłym adresem nie zawierało znacznika pamięci WP Rocket (`0/10`). Jej mediana TTFB wyniosła *674,7 ms* (min. 484,8 ms, max. 851,2 ms, 95. percentyl: 808,5 ms), czyli praktycznie identycznie jak w serii z parametrem `?nocache=` (mediana *676,4 ms*, krotność `x1,0`). Oznacza to, że lista wpisów jest z jakiegoś powodu wykluczona z buforowania i przy każdej wizycie obciąża interpreter PHP oraz bazę danych.
 
-== Czasy ładowania Core Web Vitals
+Drugim, znacznie poważniejszym przypadkiem jest koszt generowania dynamicznej strony *Kadra i trenerzy*. Po ominięciu pamięci podręcznej WP Rocket czas odpowiedzi rośnie aż *74,8-krotnie*: z *50,7 ms* do mediany *3794,0 ms*, a maksymalna zaobserwowana odpowiedź sięgnęła *4838,4 ms* (95. percentyl: *4746,8 ms*). Na pięciu pozostałych podstronach pominięcie cache powoduje wzrost od *14,4 razy* (rekrutacja: 617,5 ms) do *21,5 razy* (katalog kierunków A-Z: 990,1 ms, max. 1187,2 ms). Dwa celowo dynamiczne punkty końcowe mieszczą się w zbliżonych granicach: wyszukiwarka odpowiadała z medianą *677,5 ms* (p95: 816,3 ms), a REST API w *616,6 ms* (p95: 892,3 ms).
 
-Pełny obraz wyników uzyskanych w 56 wariantach pomiarowych Lighthouse (7 podstron x 8 scenariuszy) przedstawia mapa ciepła na rysunku 4.
+Warto odnotować jeszcze jedną obserwację z serii niebuforowanych oraz z Aktualności: część żądań otrzymywała tymczasowe przekierowanie HTTP 302 trwające od 460 do 614 ms. Pokazuje to, że wygasanie pamięci podręcznej lub masowe aktualizacje treści mogą narażać użytkowników na wielosekundowe oczekiwanie na sam początek odpowiedzi HTML.
+
+== Rola pamięci podręcznej przeglądarki przy ponownych odwiedzinach
+
+Osobno zbadaliśmy wpływ pamięci podręcznej po stronie przeglądarki (scenariusze *Smartfon LTE (powrót)* oraz *Komputer (powrót)*). Przy powrocie na sześć podstron obsługiwanych przez WP Rocket przeglądarka nie musiała pobierać żadnych dodatkowych danych z sieci (`0 KB` transferu w profilu mobilnym LTE), co przełożyło się na czas LCP od *0,83 s* (strona główna) do *1,75 s* (katalog kierunków A-Z) oraz oceny *96 do 100 pkt*. Na komputerze przy powrocie wszystkie siedem podstron osiąga *99 do 100 pkt* (LCP poniżej 0,27 s). Jedynym wyjątkiem w scenariuszu mobilnego powrotu pozostają niebuforowane *Aktualności*, które za każdym razem wymuszają ponowne pobranie *106 KB* danych i oczekiwanie ok. 643 ms na serwer.
+
+// ==================== 5. CORE WEB VITALS ====================
+= Analiza szybkości renderowania i struktury zasobów (Core Web Vitals)
+
+== Porównanie wyników w scenariuszach mobilnych i stacjonarnych
+
+Zbiorczy przegląd wszystkich 56 kombinacji pomiarowych Lighthouse (7 podstron x 8 scenariuszy) przedstawia mapa ciepła na rysunku 4. Komórki oznaczone kolorem zielonym spełniają kryterium dobrego czasu LCP (<= 2,5 s), natomiast odcienie czerwieni wskazują przekroczenie progu krytycznego (4,0 s).
 
 #figure(
   kind: image,
@@ -156,10 +284,13 @@ Pełny obraz wyników uzyskanych w 56 wariantach pomiarowych Lighthouse (7 podst
   image("wykresy/mapa_ciepla_lcp.svg", width: 99%),
 ) <rys:mapa>
 
-Na urządzeniach mobilnych w scenariuszu *Smartfon LTE* żadna z badanych podstron nie spełnia progu dobrego LCP (2,5 s) ani oceny 90 pkt. Mediany LCP mieszczą się między *4,23 s* (opis kierunku) a *11,04 s* (katalog kierunków), a oceny ogólne wynoszą od *63 do 75 pkt*. W wolniejszym scenariuszu *Smartfon 3G* czas LCP rośnie do *9,77 do 25,08 s*. Dla kontrastu na komputerze (*Komputer 10 Mb/s*) cztery podstrony osiągają bardzo dobre wyniki *93 do 95 pkt* (LCP poniżej 1,5 s), a w scenariuszu *Komputer (pełne łącze)* sześć z siedmiu podstron zamyka się w przedziale *99 do 100 pkt*. Jedynym wyjątkiem pozostają niebuforowane *Aktualności* z oceną *74 pkt* i LCP *3,96 s* nawet na szybkim łączu bez ograniczeń.
+Na urządzeniach mobilnych w bazowym scenariuszu *Smartfon LTE* żadna z badanych podstron nie spełnia progu dobrego LCP ani oceny 90 pkt. Uzyskane mediany LCP mieszczą się w przedziale od *4,23 s* (opis kierunku) do *11,04 s* (katalog kierunków A-Z), a oceny ogólne wynoszą od *63 do 75 pkt*. W trudniejszym scenariuszu *Smartfon 3G* czasy LCP wydłużają się ponad dwukrotnie i sięgają od *9,77 s* (dział Informatyka) do *25,08 s* (kadra).
 
-Aby łatwo porównać zachowanie wszystkich podstron w jednym miejscu, w tabeli 3 zebraliśmy przekrojowe wskaźniki z różnych warstw badania: serwerowej, renderowania, zasobów oraz złożoności dokumentu.
+Na komputerach obraz jest znacznie lepszy. W scenariuszu *Komputer (10 Mb/s)* cztery podstrony (`strona-glowna`, `katalog-kierunkow`, `dzial-informatyka`, `opis-kierunku`) osiągają *93 do 95 pkt* przy LCP poniżej 1,5 s. Pozostałe trzy odstają: *Rekrutacja* notuje 87 pkt (LCP 2,14 s), *Kadra i trenerzy* 82 pkt (LCP 2,66 s), a niebuforowane *Aktualności* 78 pkt (LCP 2,95 s). W scenariuszu *Komputer (pełne łącze)* bez sztucznego ograniczania przepustowości sześć podstron uzyskuje *99 do 100 pkt* (LCP 0,18 do 0,34 s), podczas gdy *Aktualności* zatrzymują się na *74 pkt* przy LCP *3,96 s*. Jest to wyraźny dowód, że na szybkim łączu jedyną poważną przeszkodą dla Aktualności jest brak buforowania po stronie serwera.
 
+Aby ułatwić zestawienie wszystkich warstw badania w jednym miejscu, tabela 3 prezentuje przekrojowe wyniki dla siedmiu badanych podstron.
+
+#pagebreak()
 #figure(
   kind: table,
   caption: [Zbiorcze porównanie kluczowych wskaźników badanych podstron],
@@ -177,13 +308,20 @@ Aby łatwo porównać zachowanie wszystkich podstron w jednym miejscu, w tabeli 
   )
 ) <tab:zbiorcza>
 
-Czas blokowania wątku głównego (*TBT*) okazał się niski na wszystkich podstronach (*0 ms* na komputerze oraz *3 do 65 ms* na smartfonie LTE). Stabilność wizualna (*CLS*) w profilach bazowych mieści się w normie (<= 0,07), choć w pojedynczej serii pomiarowej na stronie głównej (komputer) sięgnęła 0,109, a w scenariuszu powrotu na opisie kierunku (smartfon LTE) wyniosła 0,114. W bilansie automatycznych kontroli SLA (`node src/cli.js sla`) spośród *196 reguł* dokładnie *95* zakończyło się wynikiem pozytywnym (`PASS`), *78* ostrzeżeniem (`WARN`), a *23* przekroczeniem krytycznym (`FAIL`). Wszystkie przekroczenia krytyczne dotyczyły wyłącznie scenariusza *Smartfon LTE*.
+Powtarzalność wyników między trzema seriami w każdym wariancie była wysoka. Wyjątek stanowiły pojedyncze przebiegi z wyraźnie wyższym TTFB (np. jedna z serii mobilnych na stronie kadry z czasem 4012 ms oraz jedna z serii na opisie kierunku 3G z czasem 3224 ms), co potwierdza celowość posługiwania się medianą. Pozostałe metryki Core Web Vitals prezentują się następująco:
 
-== Przyczyny opóźnień LCP, brak WebP/AVIF i złożoność DOM
+- *FCP (First Contentful Paint)* na smartfonie LTE wynosi od *3,04 s* do *3,45 s* na wszystkich siedmiu podstronach, przekraczając próg krytyczny 3,0 s.
+- *Speed Index* mieści się na telefonach w przedziale *3,65 do 5,87 s* (najwyższe wartości na kadrze, aktualnościach i rekrutacji).
+- *TBT (Total Blocking Time)* jest bardzo niski: *0 ms* na komputerze oraz *3 do 65 ms* na smartfonie LTE, więc wykonywanie skryptów JS nie blokuje zauważalnie wątku głównego.
+- *CLS (Cumulative Layout Shift)* pozostaje w normie w scenariuszach bazowych (<= 0,07), choć w pojedynczej serii komputerowej strony głównej sięgnął 0,109, a przy powrocie na opis kierunku (smartfon LTE) wyniósł 0,114.
 
-Rozbicie czasu LCP na cztery fazy w scenariuszu *Smartfon LTE* (rysunek 5, panel A) ujawnia dwa zupełnie odmienne mechanizmy spowalniające pierwsze wyświetlenie treści. Na stronach *Kadra i trenerzy* (`div.full-bg.header_teachers`), *Rekrutacja* (`div.full-bg`) oraz *Strona główna* (zdjęcie główne w sekcji otwierającej) wąskim gardłem są ciężkie obrazy PNG/JPEG w górnej części ekranu. Według audytu Lighthouse sama konwersja do formatu WebP lub AVIF pozwoliłaby zaoszczędzić *1280 KB* na stronie kadry oraz *1124 KB* na stronie rekrutacji.
+== Anatomia opóźnień pierwszego ekranu (fazy LCP)
 
-Z kolei na *Katalogu kierunków A-Z* oraz *Aktualnościach* największym wyrenderowanym elementem okazuje się blok tekstowy banera zgód *Cookiebot* (`#CybotCookiebotDialogBodyContentText`). Ponieważ skrypt ten uruchamia się dopiero po wstępnym załadowaniu strony, niemal cały czas LCP (*9,75 do 10,42 s*) przypada na fazę opóźnienia renderowania.
+Sama wartość LCP mówi tylko, *ile* czasu czeka użytkownik, ale nie wyjaśnia *dlaczego*. Dopiero podział na cztery fazy (TTFB, opóźnienie rozpoczęcia pobierania zasobu, czas pobierania i opóźnienie renderowania) w scenariuszu *Smartfon LTE* (rysunek 5, panel A) wyraźnie rozdziela badane podstrony na trzy grupy:
+
++ *Podstrony zdominowane przez ciężkie tła i zdjęcia otwierające.* Na stronie *Rekrutacja* (`div.full-bg`) samo pobieranie obrazu tła zajmuje *4,31 s*, a dodatkowe *1,70 s* to opóźnienie startu pobierania i *3,29 s* opóźnienie renderowania (łącznie 10,01 s). Na *Stronie głównej* zdjęcie sekcji otwierającej (`img.border-bottom-left-radius-120`) pobiera się *1,76 s* przy opóźnieniu startu *1,29 s* i renderowania *3,10 s* (łącznie 6,79 s). Na *Kadrze* (`div.full-bg.header_teachers`) przebieg medianowy objął dodatkowo wolny TTFB (4,03 s) i długie opóźnienie pobrania tła (6,33 s).
++ *Podstrony zdominowane przez okno zgód Cookiebot.* Na *Katalogu kierunków A-Z* oraz *Aktualnościach* największym elementem widocznym w obszarze ekranu okazał się blok tekstu `#CybotCookiebotDialogBodyContentText`, czyli treść komunikatu o plikach cookies. Ponieważ baner jest wstrzykiwany dopiero przez zewnętrzny skrypt po załadowaniu dokumentu, faza opóźnienia renderowania osiąga aż *10,42 s* na katalogu A-Z oraz *9,75 s* na aktualnościach (LCP odpowiednio 11,04 s i 10,86 s).
++ *Podstrony o tekstowym elemencie LCP.* Na *Dziale Informatyka* (`div.text-description > p`) oraz *Opisie kierunku* (`div.single_course_header > h1`) nie występuje duża grafika w pierwszym ekranie, więc czasy LCP są najkrótsze w profilu mobilnym: odpowiednio *4,75 s* oraz *4,23 s*.
 
 #figure(
   kind: image,
@@ -191,7 +329,11 @@ Z kolei na *Katalogu kierunków A-Z* oraz *Aktualnościach* największym wyrende
   image("wykresy/fazy_lcp_cache.svg", width: 99%),
 ) <rys:fazy>
 
-Panel B rysunku 5 pokazuje dodatkowo, jak silnie wyniki zależą od mechanizmów buforowania. Przy ponownych odwiedzinach (*Smartfon LTE (powrót)*) sześć podstron pobiera z sieci *0 KB* i osiąga ocenę *96 do 100 pkt* (LCP 0,83 do 1,75 s), a jedynie niebuforowane *Aktualności* wymagają pobrania *106 KB*. Z drugiej strony wyłączenie pamięci podręcznej WP Rocket (wraz z leniwym ładowaniem teł i obrazów) powoduje na stronie *Kadra i trenerzy* skok transferu z *2918 KB* (96 żądań) aż do *15 367 KB (15,0 MB)* przy *352 żądaniach*.
+Panel B rysunku 5 dobrze ilustruje skalę ochrony zapewnianej przez WP Rocket na stronie *Kadra i trenerzy*. Gdy pamięć podręczna serwera oraz leniwe ładowanie obrazów są wyłączone (`Smartfon LTE (bez cache)`), transfer sieciowy na tej jednej podstronie rośnie z *2918 KB* (96 żądań) aż do *15 367 KB (15,0 MB)* oraz *352 żądań*. Wyraźny wzrost następuje także na stronie głównej (z 1974 KB do 5177 KB) oraz na katalogu kierunków A-Z (z 1610 KB do 3999 KB).
+
+== Gospodarka multimediami, skrypty JS, drzewo DOM i bilans SLA
+
+Analiza pełnych archiwów HAR zapisanych po przewinięciu każdej podstrony do końca (rysunek 6) pokazuje trzy powtarzalne słabości po stronie zasobów frontendowych.
 
 #figure(
   kind: image,
@@ -199,12 +341,18 @@ Panel B rysunku 5 pokazuje dodatkowo, jak silnie wyniki zależą od mechanizmów
   image("wykresy/zasoby_dom.svg", width: 99%),
 ) <rys:zasoby>
 
-Zapis pełnego ruchu sieciowego (rysunek 6) potwierdza, że w całym serwisie *nie znaleźliśmy żadnego obrazu w formacie WebP ani AVIF* (`0 KB`). Cały ruch graficzny przypada na tradycyjne pliki PNG i JPEG (po przewinięciu strony od 378 KB na Aktualnościach do 3600 KB na stronie głównej). Na *Katalogu kierunków A-Z* przeglądarka ładuje aż *27 przeskalowanych miniatur* (np. obrazy 1024x683 px wyświetlane w ramce 310x206 px, czyli ponad trzy razy większe niż potrzeba). Strona *Kadra i trenerzy* przekracza z kolei ponad dwuipółkrotnie zalecany limit złożoności dokumentu: buduje drzewo z *4128 węzłów DOM* i po przewinięciu wykonuje *258 żądań HTTP*. Dodatkowo audyt wykazał od *191 do 316 KB* nieużywanego kodu JavaScript na każdą podstronę.
+Po pierwsze, w całym badanym serwisie *nie znaleźliśmy żadnego obrazu w nowoczesnym formacie WebP ani AVIF* (`0 KB`). Cały ruch graficzny przypada na tradycyjne pliki PNG i JPEG: od 378 KB na Aktualnościach do 3600 KB na stronie głównej i 3123 KB na Kadrze. Audyt `modern-image-formats` szacuje, że sama konwersja do WebP lub AVIF zmniejszyłaby transfer o *1280 KB* na Kadrze oraz o *1124 KB* na Rekrutacji.
 
-// ==================== 5. PROBLEMY I REKOMENDACJE ====================
-= Zestawienie wykrytych problemów i rekomendacje naprawcze
+Po drugie, na *Katalogu kierunków A-Z* przeglądarka ładuje *27 przeskalowanych miniatur* (na Dziale Informatyka 13, na stronie głównej 8). Przykładowo zdjęcia o rozdzielczości 1024x683 px są wyświetlane w kartach o wymiarach 310x206 px, czyli mają ponad trzykrotnie większą rozdzielczość liniową (i ponad dziesięciokrotnie większą liczbę pikseli) niż wymaga tego interfejs. Z kolei audyt nieużywanego kodu JavaScript wskazuje od *191 KB* (katalog kierunków) do *316 KB* (opis kierunku) nadmiarowych skryptów ładowanych na pojedynczą odsłonę.
 
-Na podstawie wszystkich zebranych dowodów sporządziliśmy uporządkowaną listę siedmiu zidentyfikowanych uchybień (tabela 4). Priorytet *P1* oznacza problem o największym wpływie na wydajność, stabilność lub spójność techniczną serwisu, *P2* średni priorytet wdrożeniowy, a *P3* poprawki poprawiające komfort i dostępność.
+Po trzecie, strona *Kadra i trenerzy* znacznie przekracza zalecaną złożoność dokumentu HTML: zawiera *4128 węzłów DOM* (ponad 2,7 razy więcej od zalecanego limitu 1500) i po przewinięciu wykonuje *258 żądań HTTP*. W automatycznym sprawdzeniu kryteriów SLA (`node src/cli.js sla`) spośród *196 reguł* uzyskano *95 wyników PASS*, *78 ostrzeżeń WARN* oraz *23 przekroczenia krytyczne FAIL*. Wszystkie 23 przekroczenia krytyczne wystąpiły w scenariuszu mobilnym *Smartfon LTE* (LCP, FCP, ocena Performance Score oraz Speed Index).
+
+// ==================== 6. PROBLEMY I REKOMENDACJE ====================
+= Zestawienie wykrytych problemów i plan naprawczy
+
+== Priorytetyzacja uchybień
+
+Wszystkie wyniki zgromadzone w rozdziałach 3, 4 i 5 zebraliśmy w jedną priorytetową listę siedmiu uchybień (tabela 4). Priorytet *P1* przypisaliśmy problemom o największym wpływie na wydajność, stabilność lub spójność techniczną serwisu, *P2* działaniom istotnym w drugiej kolejności wdrożeniowej, a *P3* poprawkom dostępności i wygody obsługi.
 
 #figure(
   kind: table,
@@ -223,54 +371,54 @@ Na podstawie wszystkich zebranych dowodów sporządziliśmy uporządkowaną list
   )
 ) <tab:rekomendacje>
 
-Najbardziej opłacalnym działaniem na start jest usunięcie błędu `U-1` oraz włączenie cache na Aktualnościach (`U-2`). Obie poprawki nie wymagają przebudowy wyglądu serwisu, a od razu eliminują błędy 404 w konsoli, redukują ok. 250 KB zbędnego transferu na każdej odsłonie i sprowadzają czas odpowiedzi Aktualności poniżej 60 ms. W drugim kroku warto zoptymalizować obrazy i stronę kadry (`U-3`, `U-4`), ponieważ właśnie one najsilniej obciążają użytkowników łączących się z telefonów. Uzupełnienie nagłówków bezpieczeństwa (`U-6`) oraz opisów dostępności (`U-7`) domknie poprawki od strony bezpieczeństwa i zgodności ze standardami WCAG 2.1.
+== Wytyczne wdrożeniowe dla administratorów serwisu
 
-// ==================== 6. ZAKOŃCZENIE ====================
+Prace naprawcze najlepiej podzielić na dwa krótkie etapy. W pierwszym należy wdrożyć szybkie zmiany konfiguracyjne, które nie wymagają przebudowy layoutu (`U-1`, `U-2`, `U-6`):
+
++ *Poprawa ścieżek ikon i wyłączenie front-endowego `WP-Cron` (`U-1`).* W szablonie stopki/nagłówka uzupełnić schemat `https://` w adresach `Vector.png`, `Vector1.png` oraz `Instagram_Glyph_White-1.png`. W pliku `wp-config.php` dodać wpis `define('DISABLE_WP_CRON', true);`, a na serwerze uruchomić zadanie systemowe `cron` wywołujące `wp-cron.php` co 10–15 minut.
++ *Włączenie buforowania dla Aktualności (`U-2`).* W ustawieniach WP Rocket przejrzeć listę adresów wykluczonych z pamięci podręcznej (*Never Cache URLs*) i usunąć regułę obejmującą `/aktualnosci/`. Po włączeniu cache TTFB powinno spaść z 674,7 ms poniżej 60 ms.
++ *Ustawienie nagłówków bezpieczeństwa w Apache (`U-6`).* Konfigurację można dodać bezpiecznie w pliku `.htaccess` lub w bloku `VirtualHost` (listing 4). Politykę `Content-Security-Policy` zaleca się wdrożyć najpierw w trybie `Report-Only`, aby nie zablokować skryptów Toolset, Cookiebot lub analityki.
+
+#figure(
+  kind: raw,
+  caption: [Przykładowa konfiguracja nagłówków bezpieczeństwa dla serwera Apache (`.htaccess`)],
+  ```apache
+  <IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy-Report-Only "default-src 'self' https:; img-src 'self' https: data:;"
+  </IfModule>
+  ```
+) <lst:apache>
+
+Drugi etap obejmuje poprawę doświadczenia na telefonach oraz zgodności z WCAG 2.1 (`U-3`, `U-4`, `U-5`, `U-7`):
+
+- *Podział wykazu kadry (`U-3`).* Zamiast renderować wszystkie osoby w jednym dokumencie HTML (4128 węzłów DOM), warto podzielić listę według liter lub wydziałów albo zastosować paginację po 24–30 kart na stronę.
+- *Nowoczesne formaty i responsywne miniatury (`U-4`).* Skonfigurować wtyczkę lub regułę po stronie serwera generującą pliki WebP/AVIF dla nowo dodawanych i istniejących zdjęć oraz zarejestrować rozmiar miniatury zbliżony do `320x215 px` dla kart w katalogu kierunków A-Z.
+- *Odciążenie banera zgód i redukcja JS (`U-5`).* Zmniejszyć pole tekstowe okna Cookiebot (lub przejść na kompaktowy pasek dolny, który nie staje się największym elementem LCP) oraz ograniczyć ładowanie nieużywanych wtyczek na stronach, które z nich nie korzystają.
+- *Poprawki dostępności cyfrowej (`U-7`).* Uzupełnić puste atrybuty `alt`, dodać etykiety `aria-label` przyciskom ikonowym i filtrom `<select>`, podnieść kontrast napisów na tłach graficznych oraz zweryfikować otwieranie mobilnego menu na rzeczywistych smartfonach.
+
+// ==================== 7. ZAKOŃCZENIE ====================
 = Zakończenie
 
-Przeprowadzone badania pozwoliły odpowiedzieć na wszystkie pytania postawione we wstępie. Portal *Centrum Studiów Podyplomowych WSIiZ* dysponuje nowoczesnym transportem HTTP/2, dobrze radzi sobie z obsługą interakcji po załadowaniu (INP poniżej 36 ms, TBT do 65 ms na urządzeniach mobilnych) oraz zapewnia sprawne działanie wyszukiwarki, filtrów AJAX w katalogu kierunków i rozwijanego programu zajęć.
+Przeprowadzone badania pozwoliły odpowiedzieć na wszystkie cztery pytania badawcze sformułowane we wstępie:
 
-Jednocześnie ujawniliśmy kilka wyraźnych słabych punktów. Czas odpowiedzi serwera spełnia próg 600 ms na sześciu z siedmiu podstron wyłącznie dzięki pamięci WP Rocket; bez niej każda z nich przekracza ten limit, a strona kadry zwalnia niemal 75-krotnie. Aktualności pozostają w ogóle poza cache, co pogarsza ich ocenę nawet na bardzo szybkim łączu komputerowym. Na telefonach z łączem LTE główną barierą dla szybkiego LCP nie jest ciężki JavaScript, lecz brak nowoczesnych formatów graficznych (WebP/AVIF), duże obrazy tła oraz spóźnione wyświetlanie okna zgód Cookiebot. Dodatkowo wszystkie podstrony obciążone są trzema błędnymi żądaniami HTTP 404 i nie wysyłają podstawowych nagłówków bezpieczeństwa.
++ *Czas odpowiedzi serwera.* W domyślnej konfiguracji sześć z siedmiu podstron spełnia kryterium TTFB <= 600 ms (43,0–50,7 ms), jednak dzieje się to wyłącznie dzięki pamięci WP Rocket. Podstrona Aktualności nie jest buforowana (`0/10` trafień, 674,7 ms), a po ominięciu cache każda podstrona przekracza próg 600 ms (wykaz kadry zwalnia niemal 75-krotnie do 3794 ms).
++ *Przyczyny długiego LCP na telefonach.* Główną barierą nie jest blokowanie wątku głównego przez JavaScript (TBT wynosi 3–65 ms, a INP w testach interakcji 17,0–35,7 ms), lecz brak nowoczesnych formatów graficznych WebP/AVIF, ciężkie zdjęcia tła oraz opóźnione renderowanie dużego okna zgód Cookiebot na dwóch podstronach.
++ *Działanie funkcji i bezpieczeństwo.* Filtrowanie AJAX katalogu, wyszukiwarka oraz rozwijany program kierunku działają poprawnie. Wykryto jednak trzy błędne odwołania HTTP 404 na każdej podstronie, wywoływanie `doing_wp_cron` w ruchu użytkowników, problem z pierwszym kliknięciem menu mobilnego w teście `TF-1` oraz brak wszystkich sześciu sprawdzanych nagłówków bezpieczeństwa HTTP.
++ *Dostępność i SEO.* Portal osiąga średnio *96,0 pkt* w dobrych praktykach i *88,0 pkt* w SEO, ale w kategorii dostępności WCAG 2.1 notuje *85,9 pkt* (zakres 83–89 pkt) z powodu powtarzalnych braków opisów alternatywnych, kontrastu i etykiet elementów sterujących.
 
-Podstawowym ograniczeniem zrealizowanego eksperymentu jest wykonanie pomiarów z jednej lokalizacji, w jednym oknie czasowym oraz przy symulowanych parametrach łącza w Lighthouse. Nie analizowaliśmy też rzeczywistych statystyk terenowych użytkowników (CrUX) ani zachowania serwera pod równoczesnym obciążeniem wielu sesji. Mimo to przygotowany zestaw testów pozwala w prosty sposób powtórzyć całą procedurę po wdrożeniu zaleceń i obiektywnie zmierzyć skalę uzyskanej poprawy.
+Ograniczeniem przeprowadzonego badania jest wykonanie pomiarów z jednej maszyny i w jednym oknie czasowym, przy symulowanych profilach sieciowych w Lighthouse. Nie mieliśmy też dostępu do rzeczywistych danych terenowych Chrome UX Report (brak klucza API) ani nie testowaliśmy zachowania serwera pod równoczesnym obciążeniem wielu użytkowników.
 
-// ==================== BIBLIOGRAFIA ====================
-#pagebreak()
-#heading(numbering: none)[Bibliografia]
-#set par(first-line-indent: 0pt, hanging-indent: 1.8em)
-
-[1] Google web.dev, *Web Vitals*, https://web.dev/articles/vitals (dostęp: 19.12.2026).
-
-[2] Google web.dev, *Interaction to Next Paint (INP)*, https://web.dev/articles/inp (dostęp: 19.12.2026).
-
-[3] Chrome for Developers, *Lighthouse performance scoring*, https://developer.chrome.com/docs/lighthouse/performance/performance-scoring (dostęp: 19.12.2026).
-
-[4] GoogleChrome, *Lighthouse User Flows*, https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md (dostęp: 19.12.2026).
-
-[5] GoogleChrome, *Network and CPU Throttling in Lighthouse*, https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md (dostęp: 19.12.2026).
-
-[6] W3C, *Web Content Accessibility Guidelines (WCAG) 2.1*, https://www.w3.org/TR/WCAG21/ (dostęp: 19.12.2026).
-
-[7] OWASP Foundation, *OWASP Secure Headers Project*, https://owasp.org/www-project-secure-headers/ (dostęp: 19.12.2026).
-
-[8] WP Media, *WP Rocket Documentation*, https://docs.wp-rocket.me/ (dostęp: 19.12.2026).
-
-[9] R. Fielding, M. Nottingham, J. Reschke, *HTTP Caching*, RFC 9111, IETF, 2022.
-
-[10] M. Thomson, C. Benfield, *HTTP/2*, RFC 9113, IETF, 2022.
-
-// ==================== SPISY ====================
-#v(1.2cm)
-#outline(title: text(size: 13.5pt, weight: "bold")[Spis rysunków], target: figure.where(kind: image))
-#v(0.8cm)
-#outline(title: text(size: 13.5pt, weight: "bold")[Spis tabel], target: figure.where(kind: table))
+Przygotowany pakiet `src/cli.js` pozwala w prosty sposób powtórzyć całą serię pomiarów po wdrożeniu opisanych poprawek i obiektywnie porównać wyniki z poziomem bazowym zapisanym w tym raporcie.
 
 // ==================== ZAŁĄCZNIK 1 ====================
-#pagebreak()
-#heading(numbering: none)[Załącznik 1. Szczegółowe wyniki pomiarów Lighthouse]
-#par(first-line-indent: 0pt)[
-  W tabeli 5 zestawiliśmy mediany z trzech niezależnych przebiegów dla każdej z siedmiu badanych podstron, pogrupowane według podstrony (łącznie 56 wariantów pomiarowych i 168 raportów JSON). Czasy podano w milisekundach, a transfer sieciowy w kilobajtach.
-]
+#heading(numbering: none, outlined: true)[Załącznik 1. Szczegółowe wyniki pomiarów Lighthouse]
+
+W tabeli 5 zestawiliśmy mediany z trzech niezależnych przebiegów dla wszystkich siedmiu badanych podstron, pogrupowane według podstrony (łącznie 56 wariantów pomiarowych i 168 raportów JSON). Czasy podano w milisekundach, a transfer sieciowy w kilobajtach.
 
 #let cwv-data = csv("../dane/lighthouse/cwv-tabela.csv").slice(1)
 #let prof-names = (
@@ -298,18 +446,18 @@ Podstawowym ograniczeniem zrealizowanego eksperymentu jest wykonanie pomiarów z
   let vtitle = pair.at(1)
   let rows = cwv-data.filter(r => r.at(1) == vid)
   (
-    (table.cell(colspan: 10, fill: rgb("#F2F2F2"), align: left)[#text(size: 8.5pt, weight: "bold")[#vtitle]]),
+    (table.cell(colspan: 10, fill: rgb("#F2F2F2"), align: left)[#text(size: 9.2pt, weight: "bold")[#vtitle]]),
     ..rows.map(r => (
-      text(size: 8.1pt)[#prof-names.at(r.at(0), default: r.at(0))],
-      text(size: 8.1pt)[#r.at(3)],
-      text(size: 8.1pt)[#r.at(4)],
-      text(size: 8.1pt)[#r.at(5)],
-      text(size: 8.1pt)[#r.at(6)],
-      text(size: 8.1pt)[#r.at(7).replace(".", ",")],
-      text(size: 8.1pt)[#r.at(8)],
-      text(size: 8.1pt)[#r.at(9)],
-      text(size: 8.1pt)[#r.at(10)],
-      text(size: 8.1pt)[#r.at(11)],
+      text(size: 8.9pt)[#prof-names.at(r.at(0), default: r.at(0))],
+      text(size: 8.9pt)[#r.at(3)],
+      text(size: 8.9pt)[#r.at(4)],
+      text(size: 8.9pt)[#r.at(5)],
+      text(size: 8.9pt)[#r.at(6)],
+      text(size: 8.9pt)[#r.at(7).replace(".", ",")],
+      text(size: 8.9pt)[#r.at(8)],
+      text(size: 8.9pt)[#r.at(9)],
+      text(size: 8.9pt)[#r.at(10)],
+      text(size: 8.9pt)[#r.at(11)],
     )).flatten()
   )
 }).flatten()
@@ -318,12 +466,53 @@ Podstawowym ograniczeniem zrealizowanego eksperymentu jest wykonanie pomiarów z
   kind: table,
   caption: [Medianowe wartości metryk Lighthouse pogrupowane według podstron],
   table(
-    columns: (27%, 8.5%, 8%, 8%, 7%, 8%, 8%, 8%, 9%, 8.5%),
+    columns: (28%, 8%, 7.5%, 8%, 6.5%, 8.5%, 8%, 8%, 9%, 8.5%),
     align: (left, right, right, right, right, right, right, right, right, right),
-    inset: (x: 4pt, y: 1.9pt),
+    inset: (x: 4.5pt, y: 4.2pt),
     table.header(
       [*Scenariusz pomiarowy*], [*Score*], [*FCP*], [*LCP*], [*TBT*], [*CLS*], [*SI*], [*TTFB*], [*KB*], [*Żąd.*],
     ),
     ..grouped-rows
   )
 ) <tab:zalacznik>
+
+// ==================== SPISY ====================
+#pagebreak()
+#outline(title: text(size: 14pt, weight: "bold")[Spis rysunków], target: figure.where(kind: image))
+#v(0.75cm)
+#outline(title: text(size: 14pt, weight: "bold")[Spis tabel], target: figure.where(kind: table))
+#v(0.75cm)
+#outline(title: text(size: 14pt, weight: "bold")[Spis listingów], target: figure.where(kind: raw))
+
+// ==================== BIBLIOGRAFIA ====================
+#pagebreak()
+#heading(numbering: none)[Bibliografia]
+#set par(first-line-indent: 0pt, hanging-indent: 1.8em, leading: 0.78em, spacing: 0.85em)
+
+[1] Google web.dev, *Web Vitals*, https://web.dev/articles/vitals (dostęp: 19.12.2026).
+
+[2] Google web.dev, *Interaction to Next Paint (INP)*, https://web.dev/articles/inp (dostęp: 19.12.2026).
+
+[3] Google web.dev, *Optimize Largest Contentful Paint*, https://web.dev/articles/optimize-lcp (dostęp: 19.12.2026).
+
+[4] Google web.dev, *Time to First Byte (TTFB)*, https://web.dev/articles/ttfb (dostęp: 19.12.2026).
+
+[5] Chrome for Developers, *Lighthouse performance scoring*, https://developer.chrome.com/docs/lighthouse/performance/performance-scoring (dostęp: 19.12.2026).
+
+[6] W3C, *Web Content Accessibility Guidelines (WCAG) 2.1*, https://www.w3.org/TR/WCAG21/ (dostęp: 19.12.2026).
+
+[7] OWASP Foundation, *OWASP Secure Headers Project*, https://owasp.org/www-project-secure-headers/ (dostęp: 19.12.2026).
+
+[8] GoogleChrome, *Lighthouse User Flows*, https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md (dostęp: 19.12.2026).
+
+[9] GoogleChrome, *Network and CPU Throttling in Lighthouse*, https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md (dostęp: 19.12.2026).
+
+[10] WP Media, *WP Rocket Documentation*, https://docs.wp-rocket.me/ (dostęp: 19.12.2026).
+
+[11] Puppeteer Team, *Puppeteer API Documentation*, https://pptr.dev/ (dostęp: 19.12.2026).
+
+[12] WordPress Developer Resources, *Cron (WP-Cron)*, https://developer.wordpress.org/plugins/cron/ (dostęp: 19.12.2026).
+
+[13] R. Fielding, M. Nottingham, J. Reschke, *HTTP Caching*, RFC 9111, IETF, 2022.
+
+[14] M. Thomson, C. Benfield, *HTTP/2*, RFC 9113, IETF, 2022.

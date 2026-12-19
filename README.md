@@ -5,7 +5,7 @@ Projekt zaliczeniowy z przedmiotu **Testowanie i jakość oprogramowania** (WSIi
 - **Autorzy:** Konrad Maślanka (69988), Marcin Rzepka (69841)
 - **Prowadzący:** dr inż. Leszek Puzio
 - **Badany serwis:** `https://podyplomowe.wsiz.edu.pl/` (Centrum Studiów Podyplomowych WSIiZ)
-- **Raport PDF (12 stron):** [`raport/Badanie_wydajnosci_CSP_WSIiZ_Maslanka_Rzepka.pdf`](raport/Badanie_wydajnosci_CSP_WSIiZ_Maslanka_Rzepka.pdf)
+- **Raport PDF (28 stron):** [`raport/Badanie_wydajnosci_CSP_WSIiZ_Maslanka_Rzepka.pdf`](raport/Badanie_wydajnosci_CSP_WSIiZ_Maslanka_Rzepka.pdf)
 
 ## Zawartość repozytorium
 
