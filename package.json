@@ -1,0 +1,27 @@
+{
+  "name": "csp-wsiz-qa-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Narzędzie do badań wydajności, testów funkcjonalnych E2E i audytu jakości serwisu podyplomowe.wsiz.edu.pl",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "cli": "node src/cli.js",
+    "probe": "node src/cli.js probe",
+    "cwv": "node src/cli.js cwv",
+    "inspect": "node src/cli.js inspect",
+    "e2e": "node src/cli.js e2e",
+    "wcag": "node src/cli.js wcag",
+    "sla": "node src/cli.js sla",
+    "plots": "python tools/make_plots.py",
+    "pdf": "typst compile --root . raport/main.typ raport/Badanie_wydajnosci_CSP_WSIiZ_Maslanka_Rzepka.pdf"
+  },
+  "dependencies": {
+    "chrome-har": "^1.0.1",
+    "chrome-launcher": "^1.2.0",
+    "lighthouse": "^12.8.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}
