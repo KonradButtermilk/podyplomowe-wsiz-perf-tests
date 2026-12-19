@@ -1,0 +1,60 @@
+{
+  "executedAt": "2026-12-19T05:52:07.326Z",
+  "targetOrigin": "https://podyplomowe.wsiz.edu.pl",
+  "totals": {
+    "total": 6,
+    "pass": 3,
+    "fail": 3,
+    "error": 0
+  },
+  "cases": [
+    {
+      "id": "TF-1",
+      "title": "Przełączanie menu mobilnego (Mega Menu)",
+      "target": "/",
+      "status": "FAIL",
+      "durationMs": 1141,
+      "evidence": "aria-expanded: false -> false"
+    },
+    {
+      "id": "TF-2",
+      "title": "Filtrowanie katalogu A-Z (Toolset AJAX)",
+      "target": "/studia-podyplomowe-lista-a-z/",
+      "status": "PASS",
+      "durationMs": 3505,
+      "evidence": "Opcja=\"Informatyka\", linki kierunków: 47 -> 13"
+    },
+    {
+      "id": "TF-3",
+      "title": "Wyszukiwarka serwisowa (?s=informatyka)",
+      "target": "/?s=informatyka",
+      "status": "PASS",
+      "durationMs": 1411,
+      "evidence": "HTTP 200, znalezione elementy: 88"
+    },
+    {
+      "id": "TF-4",
+      "title": "Rozwinięcie programu studiów (akordeon)",
+      "target": "/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/",
+      "status": "PASS",
+      "durationMs": 2034,
+      "evidence": "wysokość #container_program: 0 px -> 4207 px"
+    },
+    {
+      "id": "TF-5",
+      "title": "Integralność osadzonych obrazów (brak 404)",
+      "target": "/",
+      "status": "FAIL",
+      "durationMs": 1263,
+      "evidence": "Błędne obrazy (3): 404 /podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png; 404 /podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png; 404 /podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png"
+    },
+    {
+      "id": "TF-6",
+      "title": "Obecność nagłówków bezpieczeństwa HTTP",
+      "target": "/",
+      "status": "FAIL",
+      "durationMs": 388,
+      "evidence": "Brakujące nagłówki (4/4): strict-transport-security, x-content-type-options, x-frame-options, content-security-policy"
+    }
+  ]
+}

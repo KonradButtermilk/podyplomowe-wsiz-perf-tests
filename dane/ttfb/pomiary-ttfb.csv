@@ -1,0 +1,161 @@
+id,label,variant,run,url,status,dnsMs,tcpMs,tlsMs,ttfbMs,totalMs,compressedBytes,uncompressedBytes,encoding,server,cacheControl,upgrade,setCookie,httpVersion,wpRocketCached,wpRocketTs
+strona-glowna,Strona główna,normal,1,https://podyplomowe.wsiz.edu.pl/,200,10.24,17.08,28.36,60.55,69.35,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,2,https://podyplomowe.wsiz.edu.pl/,200,2.58,8.27,19.12,60.5,68.94,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,3,https://podyplomowe.wsiz.edu.pl/,200,2.51,8.59,19.76,47.29,55.53,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,4,https://podyplomowe.wsiz.edu.pl/,200,0.85,7.09,17.62,59.32,70.74,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,5,https://podyplomowe.wsiz.edu.pl/,200,0.92,5.38,16.35,44.04,51.82,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,6,https://podyplomowe.wsiz.edu.pl/,200,0.84,7.04,17.34,39.77,48.53,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,7,https://podyplomowe.wsiz.edu.pl/,200,0.88,7.24,17.29,46.75,56.05,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,8,https://podyplomowe.wsiz.edu.pl/,200,0.9,6.28,18.15,45.74,54.25,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,9,https://podyplomowe.wsiz.edu.pl/,200,0.89,7.1,18.03,41.73,51.37,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,normal,10,https://podyplomowe.wsiz.edu.pl/,200,0.9,6.71,17.73,33.74,42.13,30649,155809,gzip,Apache,max-age=0,,,1.1,true,1797649912
+strona-glowna,Strona główna,nocache,1,https://podyplomowe.wsiz.edu.pl/,302,0.81,6.48,15.76,540.02,540.2,21,1,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,2,https://podyplomowe.wsiz.edu.pl/,200,2.29,7.74,18.01,751.38,758.73,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,3,https://podyplomowe.wsiz.edu.pl/,200,0.77,6.91,16.13,788.83,797.13,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,4,https://podyplomowe.wsiz.edu.pl/,302,0.78,6.18,16.49,525.67,525.78,21,1,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,5,https://podyplomowe.wsiz.edu.pl/,302,0.76,6.71,17.17,483.04,483.18,21,1,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,6,https://podyplomowe.wsiz.edu.pl/,200,0.83,7.57,16.8,820.39,828.88,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,7,https://podyplomowe.wsiz.edu.pl/,200,0.73,6.38,15.93,761.64,768.47,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,8,https://podyplomowe.wsiz.edu.pl/,200,0.88,6.56,17.86,825.65,832.7,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,9,https://podyplomowe.wsiz.edu.pl/,200,2.35,7.45,17.71,815.22,821.91,24913,119243,gzip,Apache,max-age=0,,,1.1,false,
+strona-glowna,Strona główna,nocache,10,https://podyplomowe.wsiz.edu.pl/,200,0.77,7.6,18.16,763.16,769.2,24913,119245,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,normal,1,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.83,6.69,17.16,48.01,56.26,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,2,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.8,5.91,15.75,45.52,55.35,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,3,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.85,6.16,17.33,43.13,51.8,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,4,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.83,7.02,18.4,50.33,60.27,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,5,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.83,6.66,17.85,46.07,67.11,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,6,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.76,6.65,15.98,39.37,48.84,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,7,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.78,6.01,16.22,48.67,58.2,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,8,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,2.38,8.2,19.63,46.03,55.24,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,9,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.82,6.09,16.7,37.69,46.87,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,normal,10,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.8,7.84,18.95,48.13,58.11,32706,239785,gzip,Apache,max-age=0,,,1.1,true,1797653552
+katalog-kierunkow,Lista kierunków A–Z,nocache,1,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,302,0.79,7.22,18.78,546.05,546.16,21,1,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,2,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.77,8.63,19.22,1187.24,1195.67,26116,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,3,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,302,0.79,6.87,17.06,535.61,535.73,21,1,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,4,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.81,7.37,17.67,979.08,986.29,26116,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,5,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.79,6.69,16.47,1022.06,1029.42,26117,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,6,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,2.34,8.92,19.36,1001.12,1006.33,26116,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,7,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.94,6.55,17.63,966.38,972.96,26116,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,8,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.87,6.92,17.34,924.99,931.73,26116,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,9,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.91,7.63,19.1,1029.12,1036.85,26117,163521,gzip,Apache,max-age=0,,,1.1,false,
+katalog-kierunkow,Lista kierunków A–Z,nocache,10,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe-lista-a-z/,200,0.75,6.51,28.37,1038.15,1045.91,26117,163527,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,normal,1,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.77,6.88,18.91,43.42,52.33,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,2,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.79,7.6,19.26,50.14,59.46,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,3,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,2.39,7.46,18.72,42.82,50.41,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,4,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.75,6.38,16.65,44.48,51.93,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,5,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.86,6.22,17.06,38.69,47.16,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,6,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.87,6.07,16.28,45.93,53.48,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,7,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.84,6.54,14.82,36.48,43.02,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,8,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.77,6.55,17.74,48.56,55.83,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,9,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.83,6.71,16.83,45.36,53.94,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,normal,10,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.97,6.11,16.34,38.9,45.47,28219,151497,gzip,Apache,max-age=0,,,1.1,true,1797654819
+dzial-informatyka,Kategoria Informatyka,nocache,1,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,302,0.76,7.14,17.8,543.26,543.37,21,1,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,2,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.75,7.13,17.17,757.36,764.71,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,3,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,302,2.52,8,19.32,466.36,466.45,21,1,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,4,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.91,7.09,17.32,825.72,833.01,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,5,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.89,6.18,17.81,768.26,774.34,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,6,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.75,6.53,17.31,797.86,804.05,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,7,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.75,6.67,16.17,757.83,765.18,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,8,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.76,6.56,17.88,746.25,752.79,22495,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,9,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,0.77,5.86,16.99,746.75,755.75,22497,113230,gzip,Apache,max-age=0,,,1.1,false,
+dzial-informatyka,Kategoria Informatyka,nocache,10,https://podyplomowe.wsiz.edu.pl/kategoria-studiow/informatyka/,200,2.35,8.64,18.88,786.36,793.01,22496,113234,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),normal,1,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.77,6.85,17.2,51.18,62.45,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,2,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.82,6.65,16.02,38.27,46.55,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,3,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.82,5.87,16.19,47.99,57.66,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,4,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.84,6.21,17.41,50.08,59.89,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,5,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,2.43,8.54,19.8,52.89,65.09,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,6,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,2.35,9.01,20.07,50.66,57.38,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,7,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.73,6.72,17.23,49.61,61.05,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,8,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.77,7.09,17.78,48.6,66.62,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,9,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.77,7.42,17.23,40.66,53.54,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),normal,10,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.8,14.03,40.3,73.87,85.94,42505,195564,gzip,Apache,max-age=0,,,1.1,true,1797655137
+opis-kierunku,Kierunek studiów (szczegóły),nocache,1,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.82,6.62,17.56,793.84,803.42,36808,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,2,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.71,7.82,17.42,843.52,855.56,36807,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,3,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.8,6.29,17.81,850.27,859.49,36806,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,4,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,2.43,7.9,19.47,817.58,828.42,36808,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,5,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.76,6.41,16.57,835.93,845.35,36807,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,6,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,302,0.73,6.46,16.45,526.64,526.74,21,1,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,7,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.82,6.65,16.01,837.93,848.83,36807,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,8,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,2.31,12.1,27.75,817.97,833.39,36806,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,9,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,0.72,7.41,19.57,897.42,907.64,36807,160215,gzip,Apache,max-age=0,,,1.1,false,
+opis-kierunku,Kierunek studiów (szczegóły),nocache,10,https://podyplomowe.wsiz.edu.pl/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/,200,2.29,7.45,17.5,877.04,886.53,36809,160223,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,normal,1,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.74,7.05,18.33,49.01,65.01,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,2,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.79,6.24,16.26,49.21,66.32,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,3,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.74,5.72,15.73,48.58,66.32,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,4,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.74,5.1,16.24,50.91,70.55,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,5,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.77,6.54,17.09,48.99,66.12,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,6,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.39,9.54,20.98,53.76,75.32,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,7,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.39,8.33,18.54,50.42,72.23,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,8,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.79,8.28,19.22,53.42,71.25,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,9,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.8,7.19,18.39,51.66,67.95,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,normal,10,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.75,6.58,16.98,51.49,75.5,80454,908008,gzip,Apache,max-age=0,,,1.1,true,1797652170
+kadra,Kadra i trenerzy,nocache,1,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,302,0.94,6.82,17.9,468.27,468.36,21,1,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,2,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.8,7.04,18.35,3688.85,3706.26,70299,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,3,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,302,0.78,6.76,16.82,471.59,471.69,21,1,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,4,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.31,7.88,19.32,3708.96,3725.8,70301,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,5,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.26,8.75,19.03,4393.04,4410.1,70301,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,6,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.47,8.31,17.51,4634.84,4651.43,70303,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,7,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.76,6.23,17.44,4838.38,4854.65,70301,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,8,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,302,2.4,7.8,18.09,603.3,603.38,21,1,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,9,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,0.78,6.45,16.66,4435.33,4454,70300,740394,gzip,Apache,max-age=0,,,1.1,false,
+kadra,Kadra i trenerzy,nocache,10,https://podyplomowe.wsiz.edu.pl/kadra-trenerzy/,200,2.34,7.49,16.98,3878.97,3895.63,70317,740933,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,1,https://podyplomowe.wsiz.edu.pl/aktualnosci/,302,0.74,6.39,15.57,542.45,542.55,21,1,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,2,https://podyplomowe.wsiz.edu.pl/aktualnosci/,302,0.82,6.38,17.02,484.8,484.91,21,1,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,3,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.84,6.43,16.65,851.21,857.84,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,4,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.77,6.66,17.92,738.05,745.4,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,5,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.8,7.22,19.54,671.91,679.33,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,6,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,2.35,8.5,19.1,756.21,762.87,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,7,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.75,6.36,16.53,677.56,684.21,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,8,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.72,8.16,16.63,697.57,704.65,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,9,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.75,5.36,17.76,671.68,678.32,22966,108869,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),normal,10,https://podyplomowe.wsiz.edu.pl/aktualnosci/,302,0.82,6.99,18.06,608.01,608.09,21,1,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,1,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,2.27,7.53,18.6,672.08,678.28,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,2,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,2.43,8.98,19.27,661.65,668.4,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,3,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.75,6.58,17.6,724.18,729.95,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,4,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.99,6.63,17.21,649.24,655.85,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,5,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.75,8.02,17.57,736.55,744.86,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,6,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.78,6.54,16.93,646.93,654.28,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,7,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.85,6.1,16.66,703.56,708.46,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,8,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.73,6.05,18.76,705.68,710.97,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,9,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,2.48,8.74,19.99,650.22,656.63,21641,105213,gzip,Apache,max-age=0,,,1.1,false,
+aktualnosci,Aktualności (lista),nocache,10,https://podyplomowe.wsiz.edu.pl/aktualnosci/,200,0.74,5.91,16.02,680.67,686.58,21642,105231,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,normal,1,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.95,8.38,18.06,34.75,42.71,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,2,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.82,7.73,18.76,45.51,52.35,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,3,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.78,7.24,17.99,42.64,50.32,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,4,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.72,6.06,15.59,38.92,45.6,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,5,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.77,6.22,16.69,42.23,49.23,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,6,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.77,7.15,18.51,45.45,53.33,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,7,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.79,8,19.06,48.58,54.58,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,8,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,2.46,9.7,21,43.29,51.59,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,9,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.76,6.29,16.83,44.28,51.26,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,normal,10,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.83,7.39,18.28,40.37,47.51,24785,122038,gzip,Apache,max-age=0,,,1.1,true,1797642830
+rekrutacja,Rekrutacja,nocache,1,https://podyplomowe.wsiz.edu.pl/rekrutacja/,302,0.86,6.83,18.4,512.37,512.48,21,1,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,2,https://podyplomowe.wsiz.edu.pl/rekrutacja/,302,0.91,7.19,17.34,459.52,459.62,21,1,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,3,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.81,5.59,15.88,802.14,808.17,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,4,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.79,7.58,18.05,620.95,629.07,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,5,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.8,7.45,17.5,671.56,678.68,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,6,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,2.35,7.6,18.89,600.28,606.21,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,7,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.77,7.07,17.53,658.61,666.12,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,8,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.79,7.22,19.85,613.97,619.35,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,9,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.79,7.17,19.41,640.37,645.25,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+rekrutacja,Rekrutacja,nocache,10,https://podyplomowe.wsiz.edu.pl/rekrutacja/,200,0.74,6.89,16.07,608.01,614.28,19308,89454,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,1,https://podyplomowe.wsiz.edu.pl/?s=informatyka,302,0.83,7.25,17.63,521.99,522.13,21,1,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,2,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.82,6.68,19.14,896.8,903.4,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,3,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,2.37,8.01,18.37,647.33,653.29,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,4,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.77,6.01,17.15,714.39,720.83,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,5,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.76,6.58,17.91,665.18,671.18,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,6,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.76,5.79,15.97,644.97,651.97,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,7,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.77,6.8,18.06,689.87,695.74,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,8,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.76,6.01,17.18,712,718.63,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,9,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,0.84,6.41,16.19,717.97,724.32,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+search,Wyszukiwarka (?s=),dynamic,10,https://podyplomowe.wsiz.edu.pl/?s=informatyka,200,2.39,7.86,18.45,658.16,664.32,19233,97085,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,1,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,0.87,6.95,18.2,1060.53,1060.66,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,2,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,302,0.77,7.66,18.14,544.97,545.09,21,1,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,3,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,302,0.77,5.9,17.1,471.58,471.69,21,1,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,4,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,0.82,6.97,18.33,686.58,686.71,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,5,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,0.74,5.9,14.77,639.34,639.45,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,6,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,0.79,7.61,19.15,654.02,654.14,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,7,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,2.45,8.55,18.81,613.35,613.47,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,8,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,200,0.78,7.91,17.33,618.94,619.06,7531,96532,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,9,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,302,0.81,6.4,16.97,526.8,526.93,21,1,gzip,Apache,max-age=0,,,1.1,false,
+rest-api,REST API (/wp-json/),dynamic,10,https://podyplomowe.wsiz.edu.pl/wp-json/wp/v2/posts?per_page=5,302,0.74,6.75,17.01,614.35,614.46,21,1,gzip,Apache,max-age=0,,,1.1,false,

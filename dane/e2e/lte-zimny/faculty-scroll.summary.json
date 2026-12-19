@@ -1,0 +1,35 @@
+{
+  "profile": "mobile-4g",
+  "id": "faculty-scroll",
+  "label": "Przewijanie listy kadry i trenerów",
+  "steps": [
+    {
+      "name": "Otwarcie wykazu kadry",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 66,
+      "lcpMs": 11214,
+      "inpMs": null,
+      "tbtMs": 4,
+      "cls": 0.0197,
+      "fcpMs": 3362,
+      "ttfbMs": 40
+    },
+    {
+      "name": "Przewijanie rozbudowanego DOM",
+      "mode": "timespan",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

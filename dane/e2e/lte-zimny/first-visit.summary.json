@@ -1,0 +1,35 @@
+{
+  "profile": "mobile-4g",
+  "id": "first-visit",
+  "label": "Pierwsza wizyta (menu, przewinięcie)",
+  "steps": [
+    {
+      "name": "Załadowanie strony głównej",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 69,
+      "lcpMs": 6904,
+      "inpMs": null,
+      "tbtMs": 4,
+      "cls": 0.0043,
+      "fcpMs": 3104,
+      "ttfbMs": 44
+    },
+    {
+      "name": "Interakcje pierwszej wizyty",
+      "mode": "timespan",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": 17,
+      "tbtMs": 0,
+      "cls": 0,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

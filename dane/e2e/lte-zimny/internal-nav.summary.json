@@ -1,0 +1,49 @@
+{
+  "profile": "mobile-4g",
+  "id": "internal-nav",
+  "label": "Nawigacja wewnętrzna (lista → kierunek)",
+  "steps": [
+    {
+      "name": "Otwarcie kategorii Informatyka",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 74,
+      "lcpMs": 4827,
+      "inpMs": null,
+      "tbtMs": 4,
+      "cls": 0,
+      "fcpMs": 3049,
+      "ttfbMs": 47
+    },
+    {
+      "name": "Przewinięcie i wybór kierunku",
+      "mode": "timespan",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0,
+      "fcpMs": null,
+      "ttfbMs": null
+    },
+    {
+      "name": "Przejście do strony kierunku",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 87,
+      "lcpMs": 3207,
+      "inpMs": null,
+      "tbtMs": 25,
+      "cls": 0,
+      "fcpMs": 3015,
+      "ttfbMs": 871
+    }
+  ]
+}

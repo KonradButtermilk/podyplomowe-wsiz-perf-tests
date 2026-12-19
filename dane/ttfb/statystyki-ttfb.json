@@ -1,0 +1,696 @@
+{
+  "startedAt": "2026-12-19T04:39:47.598Z",
+  "finishedAt": "2026-12-19T04:45:28.707Z",
+  "baseUrl": "https://podyplomowe.wsiz.edu.pl",
+  "requestsPerVariant": 10,
+  "pauseMs": 1500,
+  "totalRequests": 160,
+  "pages": {
+    "strona-glowna": {
+      "label": "Strona główna",
+      "path": "/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 33.7,
+          "max": 60.6,
+          "mean": 47.9,
+          "median": 46.2,
+          "stdev": 9.3,
+          "p75": 56.3,
+          "p95": 60.5
+        },
+        "total": {
+          "count": 10,
+          "min": 42.1,
+          "max": 70.7,
+          "mean": 56.9,
+          "median": 54.9,
+          "stdev": 9.7,
+          "p75": 65.7,
+          "p95": 70.1
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.8,
+          "max": 10.2,
+          "mean": 2.2,
+          "median": 0.9,
+          "stdev": 2.9,
+          "p75": 2.1,
+          "p95": 6.8
+        },
+        "tcp": {
+          "count": 10,
+          "min": 5.4,
+          "max": 17.1,
+          "mean": 8.1,
+          "median": 7.1,
+          "stdev": 3.3,
+          "p75": 8,
+          "p95": 13.3
+        },
+        "tls": {
+          "count": 10,
+          "min": 16.4,
+          "max": 28.4,
+          "mean": 19,
+          "median": 17.9,
+          "stdev": 3.4,
+          "p75": 18.9,
+          "p95": 24.5
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 30649,
+        "uncompressedBytesMedian": 155809,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 483,
+          "max": 825.7,
+          "mean": 707.5,
+          "median": 762.4,
+          "stdev": 135.1,
+          "p75": 808.6,
+          "p95": 823.3
+        },
+        "total": {
+          "count": 10,
+          "min": 483.2,
+          "max": 832.7,
+          "mean": 712.6,
+          "median": 768.8,
+          "stdev": 138.5,
+          "p75": 815.7,
+          "p95": 831
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 24913,
+        "uncompressedBytesMedian": 119243
+      },
+      "ratioNocacheToNormal": 16.5
+    },
+    "katalog-kierunkow": {
+      "label": "Lista kierunków A–Z",
+      "path": "/studia-podyplomowe-lista-a-z/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 37.7,
+          "max": 50.3,
+          "mean": 45.3,
+          "median": 46.1,
+          "stdev": 4.1,
+          "p75": 48.1,
+          "p95": 49.6
+        },
+        "total": {
+          "count": 10,
+          "min": 46.9,
+          "max": 67.1,
+          "mean": 55.8,
+          "median": 55.8,
+          "stdev": 5.8,
+          "p75": 58.2,
+          "p95": 64
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.8,
+          "max": 2.4,
+          "mean": 1,
+          "median": 0.8,
+          "stdev": 0.5,
+          "p75": 0.8,
+          "p95": 1.7
+        },
+        "tcp": {
+          "count": 10,
+          "min": 5.9,
+          "max": 8.2,
+          "mean": 6.7,
+          "median": 6.7,
+          "stdev": 0.8,
+          "p75": 6.9,
+          "p95": 8
+        },
+        "tls": {
+          "count": 10,
+          "min": 15.8,
+          "max": 19.6,
+          "mean": 17.4,
+          "median": 17.2,
+          "stdev": 1.3,
+          "p75": 18.3,
+          "p95": 19.3
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 32706,
+        "uncompressedBytesMedian": 239785,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 535.6,
+          "max": 1187.2,
+          "mean": 923,
+          "median": 990.1,
+          "stdev": 212.8,
+          "p75": 1027.4,
+          "p95": 1120.1
+        },
+        "total": {
+          "count": 10,
+          "min": 535.7,
+          "max": 1195.7,
+          "mean": 928.7,
+          "median": 996.3,
+          "stdev": 215.7,
+          "p75": 1035,
+          "p95": 1128.3
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 26116,
+        "uncompressedBytesMedian": 163521
+      },
+      "ratioNocacheToNormal": 21.48
+    },
+    "dzial-informatyka": {
+      "label": "Kategoria Informatyka",
+      "path": "/kategoria-studiow/informatyka/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 36.5,
+          "max": 50.1,
+          "mean": 43.5,
+          "median": 44,
+          "stdev": 4.4,
+          "p75": 45.8,
+          "p95": 49.4
+        },
+        "total": {
+          "count": 10,
+          "min": 43,
+          "max": 59.5,
+          "mean": 51.3,
+          "median": 52.1,
+          "stdev": 5,
+          "p75": 53.8,
+          "p95": 57.8
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.8,
+          "max": 2.4,
+          "mean": 1,
+          "median": 0.8,
+          "stdev": 0.5,
+          "p75": 0.9,
+          "p95": 1.8
+        },
+        "tcp": {
+          "count": 10,
+          "min": 6.1,
+          "max": 7.6,
+          "mean": 6.7,
+          "median": 6.5,
+          "stdev": 0.5,
+          "p75": 6.8,
+          "p95": 7.5
+        },
+        "tls": {
+          "count": 10,
+          "min": 14.8,
+          "max": 19.3,
+          "mean": 17.3,
+          "median": 16.9,
+          "stdev": 1.4,
+          "p75": 18.5,
+          "p95": 19.1
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 28219,
+        "uncompressedBytesMedian": 151497,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 466.4,
+          "max": 825.7,
+          "mean": 719.6,
+          "median": 757.6,
+          "stdev": 117.3,
+          "p75": 781.8,
+          "p95": 813.2
+        },
+        "total": {
+          "count": 10,
+          "min": 466.5,
+          "max": 833,
+          "mean": 725.3,
+          "median": 764.9,
+          "stdev": 120.1,
+          "p75": 788.3,
+          "p95": 820
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 22497,
+        "uncompressedBytesMedian": 113230
+      },
+      "ratioNocacheToNormal": 17.22
+    },
+    "opis-kierunku": {
+      "label": "Kierunek studiów (szczegóły)",
+      "path": "/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 38.3,
+          "max": 73.9,
+          "mean": 50.4,
+          "median": 49.8,
+          "stdev": 9.5,
+          "p75": 51.1,
+          "p95": 64.4
+        },
+        "total": {
+          "count": 10,
+          "min": 46.6,
+          "max": 85.9,
+          "mean": 61.6,
+          "median": 60.5,
+          "stdev": 10.3,
+          "p75": 64.4,
+          "p95": 77.2
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.7,
+          "max": 2.4,
+          "mean": 1.1,
+          "median": 0.8,
+          "stdev": 0.7,
+          "p75": 0.8,
+          "p95": 2.4
+        },
+        "tcp": {
+          "count": 10,
+          "min": 5.9,
+          "max": 14,
+          "mean": 7.8,
+          "median": 7,
+          "stdev": 2.4,
+          "p75": 8.3,
+          "p95": 11.8
+        },
+        "tls": {
+          "count": 10,
+          "min": 16,
+          "max": 40.3,
+          "mean": 19.9,
+          "median": 17.3,
+          "stdev": 7.3,
+          "p75": 19.3,
+          "p95": 31.2
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 42505,
+        "uncompressedBytesMedian": 195564,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 526.6,
+          "max": 897.4,
+          "mean": 809.8,
+          "median": 836.9,
+          "stdev": 103.8,
+          "p75": 848.6,
+          "p95": 888.2
+        },
+        "total": {
+          "count": 10,
+          "min": 526.7,
+          "max": 907.6,
+          "mean": 819.5,
+          "median": 847.1,
+          "stdev": 106.9,
+          "p75": 858.5,
+          "p95": 898.1
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 36807,
+        "uncompressedBytesMedian": 160215
+      },
+      "ratioNocacheToNormal": 16.81
+    },
+    "kadra": {
+      "label": "Kadra i trenerzy",
+      "path": "/kadra-trenerzy/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 48.6,
+          "max": 53.8,
+          "mean": 50.7,
+          "median": 50.7,
+          "stdev": 1.9,
+          "p75": 51.6,
+          "p95": 53.6
+        },
+        "total": {
+          "count": 10,
+          "min": 65,
+          "max": 75.5,
+          "mean": 69.7,
+          "median": 69.3,
+          "stdev": 3.9,
+          "p75": 72,
+          "p95": 75.4
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.7,
+          "max": 2.4,
+          "mean": 1.1,
+          "median": 0.8,
+          "stdev": 0.7,
+          "p75": 0.8,
+          "p95": 2.4
+        },
+        "tcp": {
+          "count": 10,
+          "min": 5.1,
+          "max": 9.5,
+          "mean": 7.1,
+          "median": 6.8,
+          "stdev": 1.3,
+          "p75": 8,
+          "p95": 9
+        },
+        "tls": {
+          "count": 10,
+          "min": 15.7,
+          "max": 21,
+          "mean": 17.8,
+          "median": 17.7,
+          "stdev": 1.6,
+          "p75": 18.5,
+          "p95": 20.2
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 80454,
+        "uncompressedBytesMedian": 908008,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 468.3,
+          "max": 4838.4,
+          "mean": 3112.2,
+          "median": 3794,
+          "stdev": 1832.5,
+          "p75": 4424.8,
+          "p95": 4746.8
+        },
+        "total": {
+          "count": 10,
+          "min": 468.4,
+          "max": 4854.7,
+          "mean": 3124.1,
+          "median": 3810.7,
+          "stdev": 1840.5,
+          "p75": 4443,
+          "p95": 4763.2
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 70301,
+        "uncompressedBytesMedian": 740394
+      },
+      "ratioNocacheToNormal": 74.83
+    },
+    "aktualnosci": {
+      "label": "Aktualności (lista)",
+      "path": "/aktualnosci/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 484.8,
+          "max": 851.2,
+          "mean": 669.9,
+          "median": 674.7,
+          "stdev": 105.5,
+          "p75": 727.9,
+          "p95": 808.5
+        },
+        "total": {
+          "count": 10,
+          "min": 484.9,
+          "max": 857.8,
+          "mean": 674.8,
+          "median": 681.8,
+          "stdev": 108.1,
+          "p75": 735.2,
+          "p95": 815.1
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.7,
+          "max": 2.4,
+          "mean": 0.9,
+          "median": 0.8,
+          "stdev": 0.5,
+          "p75": 0.8,
+          "p95": 1.7
+        },
+        "tcp": {
+          "count": 10,
+          "min": 5.4,
+          "max": 8.5,
+          "mean": 6.8,
+          "median": 6.5,
+          "stdev": 0.9,
+          "p75": 7.2,
+          "p95": 8.3
+        },
+        "tls": {
+          "count": 10,
+          "min": 15.6,
+          "max": 19.5,
+          "mean": 17.5,
+          "median": 17.4,
+          "stdev": 1.2,
+          "p75": 18,
+          "p95": 19.3
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 22966,
+        "uncompressedBytesMedian": 108869,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 646.9,
+          "max": 736.6,
+          "mean": 683.1,
+          "median": 676.4,
+          "stdev": 32.7,
+          "p75": 705.2,
+          "p95": 731
+        },
+        "total": {
+          "count": 10,
+          "min": 654.3,
+          "max": 744.9,
+          "mean": 689.4,
+          "median": 682.4,
+          "stdev": 32.6,
+          "p75": 710.3,
+          "p95": 738.2
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 21641,
+        "uncompressedBytesMedian": 105213
+      },
+      "ratioNocacheToNormal": 1
+    },
+    "rekrutacja": {
+      "label": "Rekrutacja",
+      "path": "/rekrutacja/",
+      "normal": {
+        "ttfb": {
+          "count": 10,
+          "min": 34.8,
+          "max": 48.6,
+          "mean": 42.6,
+          "median": 43,
+          "stdev": 3.9,
+          "p75": 45.2,
+          "p95": 47.2
+        },
+        "total": {
+          "count": 10,
+          "min": 42.7,
+          "max": 54.6,
+          "mean": 49.8,
+          "median": 50.8,
+          "stdev": 3.7,
+          "p75": 52.2,
+          "p95": 54
+        },
+        "dns": {
+          "count": 10,
+          "min": 0.7,
+          "max": 2.5,
+          "mean": 1,
+          "median": 0.8,
+          "stdev": 0.5,
+          "p75": 0.8,
+          "p95": 1.8
+        },
+        "tcp": {
+          "count": 10,
+          "min": 6.1,
+          "max": 9.7,
+          "mean": 7.4,
+          "median": 7.3,
+          "stdev": 1.1,
+          "p75": 7.9,
+          "p95": 9.1
+        },
+        "tls": {
+          "count": 10,
+          "min": 15.6,
+          "max": 21,
+          "mean": 18.1,
+          "median": 18.2,
+          "stdev": 1.5,
+          "p75": 18.7,
+          "p95": 20.1
+        },
+        "cachedCount": 10,
+        "totalCount": 10,
+        "compressedBytesMedian": 24785,
+        "uncompressedBytesMedian": 122038,
+        "server": "Apache",
+        "cacheControl": "max-age=0",
+        "upgrade": null
+      },
+      "nocache": {
+        "ttfb": {
+          "count": 10,
+          "min": 459.5,
+          "max": 802.1,
+          "mean": 618.8,
+          "median": 617.5,
+          "stdev": 91.7,
+          "p75": 654.1,
+          "p95": 743.4
+        },
+        "total": {
+          "count": 10,
+          "min": 459.6,
+          "max": 808.2,
+          "mean": 623.9,
+          "median": 624.2,
+          "stdev": 93.7,
+          "p75": 660.9,
+          "p95": 749.9
+        },
+        "cachedCount": 0,
+        "totalCount": 10,
+        "compressedBytesMedian": 19308,
+        "uncompressedBytesMedian": 89454
+      },
+      "ratioNocacheToNormal": 14.36
+    }
+  },
+  "extra": {
+    "search": {
+      "label": "Wyszukiwarka (?s=)",
+      "path": "/?s=informatyka",
+      "ttfb": {
+        "count": 10,
+        "min": 522,
+        "max": 896.8,
+        "mean": 686.9,
+        "median": 677.5,
+        "stdev": 93.2,
+        "p75": 713.8,
+        "p95": 816.3
+      },
+      "total": {
+        "count": 10,
+        "min": 522.1,
+        "max": 903.4,
+        "mean": 692.6,
+        "median": 683.5,
+        "stdev": 94.5,
+        "p75": 720.3,
+        "p95": 822.8
+      },
+      "compressedBytesMedian": 19233,
+      "cachedCount": 0,
+      "totalCount": 10
+    },
+    "rest-api": {
+      "label": "REST API (/wp-json/)",
+      "path": "/wp-json/wp/v2/posts?per_page=5",
+      "ttfb": {
+        "count": 10,
+        "min": 471.6,
+        "max": 1060.5,
+        "mean": 643,
+        "median": 616.6,
+        "stdev": 160.3,
+        "p75": 650.4,
+        "p95": 892.3
+      },
+      "total": {
+        "count": 10,
+        "min": 471.7,
+        "max": 1060.7,
+        "mean": 643.2,
+        "median": 616.8,
+        "stdev": 160.3,
+        "p75": 650.5,
+        "p95": 892.4
+      },
+      "compressedBytesMedian": 7531,
+      "cachedCount": 0,
+      "totalCount": 10
+    }
+  }
+}

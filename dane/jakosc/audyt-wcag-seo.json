@@ -1,0 +1,407 @@
+{
+  "generatedAt": "2026-12-19T04:45:37.020Z",
+  "profile": "desktop",
+  "pages": {
+    "strona-glowna": {
+      "id": "strona-glowna",
+      "label": "Strona główna",
+      "path": "/",
+      "performance": 94,
+      "accessibility": 83,
+      "bestPractices": 96,
+      "seo": 92,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "button-name",
+            "title": "Buttons do not have an accessible name",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "aria-allowed-role",
+            "title": "Uses ARIA roles on incompatible elements",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "katalog-kierunkow": {
+      "id": "katalog-kierunkow",
+      "label": "Lista kierunków A–Z",
+      "path": "/studia-podyplomowe-lista-a-z/",
+      "performance": 95,
+      "accessibility": 84,
+      "bestPractices": 96,
+      "seo": 92,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "weight": 3
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "dzial-informatyka": {
+      "id": "dzial-informatyka",
+      "label": "Kategoria Informatyka",
+      "path": "/kategoria-studiow/informatyka/",
+      "performance": 94,
+      "accessibility": 89,
+      "bestPractices": 96,
+      "seo": 85,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "opis-kierunku": {
+      "id": "opis-kierunku",
+      "label": "Kierunek studiów (szczegóły)",
+      "path": "/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/",
+      "performance": 96,
+      "accessibility": 84,
+      "bestPractices": 96,
+      "seo": 85,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "list",
+            "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "weight": 3
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "kadra": {
+      "id": "kadra",
+      "label": "Kadra i trenerzy",
+      "path": "/kadra-trenerzy/",
+      "performance": 85,
+      "accessibility": 83,
+      "bestPractices": 96,
+      "seo": 85,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "score": 0,
+            "weight": 7
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "aktualnosci": {
+      "id": "aktualnosci",
+      "label": "Aktualności (lista)",
+      "path": "/aktualnosci/",
+      "performance": 78,
+      "accessibility": 89,
+      "bestPractices": 96,
+      "seo": 85,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "rekrutacja": {
+      "id": "rekrutacja",
+      "label": "Rekrutacja",
+      "path": "/rekrutacja/",
+      "performance": 87,
+      "accessibility": 89,
+      "bestPractices": 96,
+      "seo": 92,
+      "topIssues": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 10
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "weight": 7
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "weight": 7
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "weight": 1
+          }
+        ],
+        "seo": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "weight": 1
+          }
+        ]
+      }
+    }
+  }
+}

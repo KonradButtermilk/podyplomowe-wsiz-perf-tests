@@ -1,0 +1,35 @@
+{
+  "profile": "mobile-4g",
+  "id": "course-syllabus",
+  "label": "Rozwinięcie programu kierunku",
+  "steps": [
+    {
+      "name": "Otwarcie opisu kierunku",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 66,
+      "lcpMs": 6084,
+      "inpMs": null,
+      "tbtMs": 63,
+      "cls": 0.1006,
+      "fcpMs": 3783,
+      "ttfbMs": 44
+    },
+    {
+      "name": "Rozwinięcie sekcji programu",
+      "mode": "timespan",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": 33.8,
+      "tbtMs": 0,
+      "cls": 0,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

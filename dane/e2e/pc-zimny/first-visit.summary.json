@@ -1,0 +1,35 @@
+{
+  "profile": "desktop",
+  "id": "first-visit",
+  "label": "Pierwsza wizyta (menu, przewinięcie)",
+  "steps": [
+    {
+      "name": "Załadowanie strony głównej",
+      "mode": "navigation",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 91,
+      "lcpMs": 1518,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0.1052,
+      "fcpMs": 744,
+      "ttfbMs": 46
+    },
+    {
+      "name": "Interakcje pierwszej wizyty",
+      "mode": "timespan",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0.0237,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

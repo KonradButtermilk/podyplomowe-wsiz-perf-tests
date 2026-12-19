@@ -1,0 +1,57 @@
+profile,page,label,score,fcpMs,lcpMs,tbtMs,cls,siMs,ttfbMs,totalKB,requests
+lte-zimny,strona-glowna,Strona główna,69,3061,6785,3,0.0043,4357,39,1974,92
+lte-zimny,katalog-kierunkow,Katalog kierunków A-Z,68,3045,11042,8,0.0006,3645,37,1610,91
+lte-zimny,dzial-informatyka,Dział Informatyka,74,3050,4745,5,0,5055,719,1573,91
+lte-zimny,opis-kierunku,Opis kierunku,75,3452,4231,65,0,5477,811,1881,111
+lte-zimny,kadra,Kadra i trenerzy,63,3213,10908,5,0,5869,52,2918,96
+lte-zimny,aktualnosci,Aktualności,65,3040,10861,55,0,5858,626,1842,99
+lte-zimny,rekrutacja,Rekrutacja,64,3142,10012,3,0.0051,5817,36,2671,77
+3g-zimny,strona-glowna,Strona główna,59,6363,15024,4,0.0043,6449,27,1973,92
+3g-zimny,katalog-kierunkow,Katalog kierunków A-Z,59,6343,23768,8,0.0006,6343,31,1610,91
+3g-zimny,dzial-informatyka,Dział Informatyka,59,6347,9769,4,0.0523,6347,34,1572,91
+3g-zimny,opis-kierunku,Opis kierunku,53,8769,16270,70,0.1062,8769,46,1733,99
+3g-zimny,kadra,Kadra i trenerzy,57,6939,25075,4,0.0197,7717,37,2917,96
+3g-zimny,aktualnosci,Aktualności,58,6658,23068,51,0,7797,670,1845,99
+3g-zimny,rekrutacja,Rekrutacja,57,6456,22357,3,0.0051,8952,33,2670,77
+pc-zimny,strona-glowna,Strona główna,94,742,1456,0,0.0688,1161,39,2220,96
+pc-zimny,katalog-kierunkow,Katalog kierunków A-Z,95,711,1439,0,0.0114,1067,42,2576,101
+pc-zimny,dzial-informatyka,Dział Informatyka,95,797,1417,0,0.0207,920,37,2589,103
+pc-zimny,opis-kierunku,Opis kierunku,93,993,1488,0,0.0219,1120,43,2211,107
+pc-zimny,kadra,Kadra i trenerzy,82,1156,2660,0,0.0239,1365,40,3504,105
+pc-zimny,aktualnosci,Aktualności,78,767,2950,0,0.0177,2312,632,2036,102
+pc-zimny,rekrutacja,Rekrutacja,87,964,2144,0,0.0112,1417,35,3154,85
+pc-pelny,strona-glowna,Strona główna,99,203,203,0,0.0688,284,39,2223,95
+pc-pelny,katalog-kierunkow,Katalog kierunków A-Z,100,186,186,0,0.0114,302,43,2568,103
+pc-pelny,dzial-informatyka,Dział Informatyka,100,176,176,0,0.0207,240,28,2585,104
+pc-pelny,opis-kierunku,Opis kierunku,100,203,203,0,0.0219,328,37,2210,108
+pc-pelny,kadra,Kadra i trenerzy,100,343,343,0,0.0239,476,40,3511,105
+pc-pelny,aktualnosci,Aktualności,74,827,3963,0,0.0177,2202,703,2039,103
+pc-pelny,rekrutacja,Rekrutacja,100,275,275,0,0.0111,383,32,3160,83
+lte-powrot,strona-glowna,Strona główna,100,787,833,17,0.0043,787,17,0,91
+lte-powrot,katalog-kierunkow,Katalog kierunków A-Z,100,791,1745,0,0,791,16,0,90
+lte-powrot,dzial-informatyka,Dział Informatyka,100,795,849,5,0.0523,795,16,0,90
+lte-powrot,opis-kierunku,Opis kierunku,96,893,963,90,0.1141,893,14,0,98
+lte-powrot,kadra,Kadra i trenerzy,100,806,965,32,0.0197,806,15,0,95
+lte-powrot,aktualnosci,Aktualności,99,984,1885,83,0,1808,643,106,98
+lte-powrot,rekrutacja,Rekrutacja,100,790,890,4,0.0051,790,15,0,76
+pc-powrot,strona-glowna,Strona główna,99,219,243,0,0.0685,229,16,243,96
+pc-powrot,katalog-kierunkow,Katalog kierunków A-Z,100,220,235,0,0,239,16,251,100
+pc-powrot,dzial-informatyka,Dział Informatyka,100,221,235,0,0.0207,221,17,251,102
+pc-powrot,opis-kierunku,Opis kierunku,100,222,250,0,0.0219,270,15,251,104
+pc-powrot,kadra,Kadra i trenerzy,100,230,241,0,0.0239,279,16,251,104
+pc-powrot,aktualnosci,Aktualności,100,264,265,0,0.0177,681,644,106,101
+pc-powrot,rekrutacja,Rekrutacja,100,221,250,0,0.0111,245,14,251,82
+lte-bez-cache,strona-glowna,Strona główna,68,3187,6095,17,0,4920,732,5177,105
+lte-bez-cache,katalog-kierunkow,Katalog kierunków A-Z,67,3064,10946,0,0,4765,1018,3999,139
+lte-bez-cache,dzial-informatyka,Dział Informatyka,79,3167,4075,18,0,4484,737,2163,106
+lte-bez-cache,opis-kierunku,Opis kierunku,77,3322,4372,22,0,4340,798,1879,110
+lte-bez-cache,kadra,Kadra i trenerzy,61,3367,13967,3,0,8131,3526,15367,352
+lte-bez-cache,aktualnosci,Aktualności,67,3016,10477,21,0,4459,639,1841,98
+lte-bez-cache,rekrutacja,Rekrutacja,68,2931,12873,38,0,4429,635,2638,81
+pc-bez-cache,strona-glowna,Strona główna,94,721,1209,0,0.0688,1408,730,5179,107
+pc-bez-cache,katalog-kierunkow,Katalog kierunków A-Z,96,701,983,0,0.0114,1735,984,5386,143
+pc-bez-cache,dzial-informatyka,Dział Informatyka,96,707,947,0,0.0207,1654,839,2731,112
+pc-bez-cache,opis-kierunku,Opis kierunku,96,742,1020,0,0.0217,1649,782,2142,113
+pc-bez-cache,kadra,Kadra i trenerzy,77,804,2610,0,0.0239,3106,3582,5690,355
+pc-bez-cache,aktualnosci,Aktualności,96,699,1139,0,0.0177,1477,665,2034,101
+pc-bez-cache,rekrutacja,Rekrutacja,86,697,2419,0,0.0111,1198,602,2833,86

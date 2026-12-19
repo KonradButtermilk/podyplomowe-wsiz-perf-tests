@@ -1,0 +1,35 @@
+{
+  "profile": "desktop",
+  "id": "catalog-filter",
+  "label": "Filtr katalogu kierunków A–Z",
+  "steps": [
+    {
+      "name": "Otwarcie listy kierunków A–Z",
+      "mode": "navigation",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 92,
+      "lcpMs": 1593,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0.0112,
+      "fcpMs": 1046,
+      "ttfbMs": 54
+    },
+    {
+      "name": "Zmiana filtra kategorii Toolset",
+      "mode": "timespan",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0.0002,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

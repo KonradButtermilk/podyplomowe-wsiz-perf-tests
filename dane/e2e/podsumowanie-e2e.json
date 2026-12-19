@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-12-19T05:18:37.044Z",
+  "profiles": {
+    "lte-zimny": {
+      "first-visit": {
+        "profile": "mobile-4g",
+        "id": "first-visit",
+        "label": "Pierwsza wizyta (menu, przewinięcie)",
+        "steps": [
+          {
+            "name": "Załadowanie strony głównej",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 69,
+            "lcpMs": 6904,
+            "inpMs": null,
+            "tbtMs": 4,
+            "cls": 0.0043,
+            "fcpMs": 3104,
+            "ttfbMs": 44
+          },
+          {
+            "name": "Interakcje pierwszej wizyty",
+            "mode": "timespan",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": 17,
+            "tbtMs": 0,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "catalog-filter": {
+        "profile": "mobile-4g",
+        "id": "catalog-filter",
+        "label": "Filtr katalogu kierunków A–Z",
+        "steps": [
+          {
+            "name": "Otwarcie listy kierunków A–Z",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 69,
+            "lcpMs": 10985,
+            "inpMs": null,
+            "tbtMs": 8,
+            "cls": 0.0006,
+            "fcpMs": 3049,
+            "ttfbMs": 42
+          },
+          {
+            "name": "Zmiana filtra kategorii Toolset",
+            "mode": "timespan",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 2,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "course-syllabus": {
+        "profile": "mobile-4g",
+        "id": "course-syllabus",
+        "label": "Rozwinięcie programu kierunku",
+        "steps": [
+          {
+            "name": "Otwarcie opisu kierunku",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 66,
+            "lcpMs": 6084,
+            "inpMs": null,
+            "tbtMs": 63,
+            "cls": 0.1006,
+            "fcpMs": 3783,
+            "ttfbMs": 44
+          },
+          {
+            "name": "Rozwinięcie sekcji programu",
+            "mode": "timespan",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": 33.8,
+            "tbtMs": 0,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "faculty-scroll": {
+        "profile": "mobile-4g",
+        "id": "faculty-scroll",
+        "label": "Przewijanie listy kadry i trenerów",
+        "steps": [
+          {
+            "name": "Otwarcie wykazu kadry",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 66,
+            "lcpMs": 11214,
+            "inpMs": null,
+            "tbtMs": 4,
+            "cls": 0.0197,
+            "fcpMs": 3362,
+            "ttfbMs": 40
+          },
+          {
+            "name": "Przewijanie rozbudowanego DOM",
+            "mode": "timespan",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "internal-nav": {
+        "profile": "mobile-4g",
+        "id": "internal-nav",
+        "label": "Nawigacja wewnętrzna (lista → kierunek)",
+        "steps": [
+          {
+            "name": "Otwarcie kategorii Informatyka",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 74,
+            "lcpMs": 4827,
+            "inpMs": null,
+            "tbtMs": 4,
+            "cls": 0,
+            "fcpMs": 3049,
+            "ttfbMs": 47
+          },
+          {
+            "name": "Przewinięcie i wybór kierunku",
+            "mode": "timespan",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          },
+          {
+            "name": "Przejście do strony kierunku",
+            "mode": "navigation",
+            "formFactor": "mobile",
+            "screenWidth": 412,
+            "rttMs": 150,
+            "score": 87,
+            "lcpMs": 3207,
+            "inpMs": null,
+            "tbtMs": 25,
+            "cls": 0,
+            "fcpMs": 3015,
+            "ttfbMs": 871
+          }
+        ]
+      }
+    },
+    "pc-zimny": {
+      "first-visit": {
+        "profile": "desktop",
+        "id": "first-visit",
+        "label": "Pierwsza wizyta (menu, przewinięcie)",
+        "steps": [
+          {
+            "name": "Załadowanie strony głównej",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 91,
+            "lcpMs": 1518,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.1052,
+            "fcpMs": 744,
+            "ttfbMs": 46
+          },
+          {
+            "name": "Interakcje pierwszej wizyty",
+            "mode": "timespan",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0237,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "catalog-filter": {
+        "profile": "desktop",
+        "id": "catalog-filter",
+        "label": "Filtr katalogu kierunków A–Z",
+        "steps": [
+          {
+            "name": "Otwarcie listy kierunków A–Z",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 92,
+            "lcpMs": 1593,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0112,
+            "fcpMs": 1046,
+            "ttfbMs": 54
+          },
+          {
+            "name": "Zmiana filtra kategorii Toolset",
+            "mode": "timespan",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0002,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "course-syllabus": {
+        "profile": "desktop",
+        "id": "course-syllabus",
+        "label": "Rozwinięcie programu kierunku",
+        "steps": [
+          {
+            "name": "Otwarcie opisu kierunku",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 94,
+            "lcpMs": 1425,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0262,
+            "fcpMs": 1063,
+            "ttfbMs": 43
+          },
+          {
+            "name": "Rozwinięcie sekcji programu",
+            "mode": "timespan",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 96,
+            "lcpMs": null,
+            "inpMs": 35.7,
+            "tbtMs": 0,
+            "cls": 0.0883,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "faculty-scroll": {
+        "profile": "desktop",
+        "id": "faculty-scroll",
+        "label": "Przewijanie listy kadry i trenerów",
+        "steps": [
+          {
+            "name": "Otwarcie wykazu kadry",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 82,
+            "lcpMs": 2682,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0282,
+            "fcpMs": 1139,
+            "ttfbMs": 51
+          },
+          {
+            "name": "Przewijanie rozbudowanego DOM",
+            "mode": "timespan",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0,
+            "fcpMs": null,
+            "ttfbMs": null
+          }
+        ]
+      },
+      "internal-nav": {
+        "profile": "desktop",
+        "id": "internal-nav",
+        "label": "Nawigacja wewnętrzna (lista → kierunek)",
+        "steps": [
+          {
+            "name": "Otwarcie kategorii Informatyka",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 93,
+            "lcpMs": 1556,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.04,
+            "fcpMs": 763,
+            "ttfbMs": 35
+          },
+          {
+            "name": "Przewinięcie i wybór kierunku",
+            "mode": "timespan",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 100,
+            "lcpMs": null,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0002,
+            "fcpMs": null,
+            "ttfbMs": null
+          },
+          {
+            "name": "Przejście do strony kierunku",
+            "mode": "navigation",
+            "formFactor": "desktop",
+            "screenWidth": 1350,
+            "rttMs": 40,
+            "score": 100,
+            "lcpMs": 810,
+            "inpMs": null,
+            "tbtMs": 0,
+            "cls": 0.0262,
+            "fcpMs": 449,
+            "ttfbMs": 28
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "profile": "mobile-4g",
+  "id": "catalog-filter",
+  "label": "Filtr katalogu kierunków A–Z",
+  "steps": [
+    {
+      "name": "Otwarcie listy kierunków A–Z",
+      "mode": "navigation",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 69,
+      "lcpMs": 10985,
+      "inpMs": null,
+      "tbtMs": 8,
+      "cls": 0.0006,
+      "fcpMs": 3049,
+      "ttfbMs": 42
+    },
+    {
+      "name": "Zmiana filtra kategorii Toolset",
+      "mode": "timespan",
+      "formFactor": "mobile",
+      "screenWidth": 412,
+      "rttMs": 150,
+      "score": 100,
+      "lcpMs": null,
+      "inpMs": null,
+      "tbtMs": 2,
+      "cls": 0,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}

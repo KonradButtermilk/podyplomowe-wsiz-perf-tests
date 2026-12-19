@@ -1,0 +1,1190 @@
+{
+  "generatedAt": "2026-12-19T04:38:47.866Z",
+  "pages": {
+    "strona-glowna": {
+      "id": "strona-glowna",
+      "label": "Strona główna",
+      "path": "/",
+      "requestsBeforeScroll": 95,
+      "requestsAfterScroll": 112,
+      "bytesBeforeScroll": 2272905,
+      "bytesAfterScroll": 5513588,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 105,
+        "h3": 5,
+        "other": 2
+      },
+      "byTypeBytes": {
+        "Document": 30813,
+        "Image": 3739667,
+        "Font": 463508,
+        "Script": 1064493,
+        "Stylesheet": 203403,
+        "XHR": 920,
+        "Fetch": 563,
+        "Other": 10221
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 20,
+        "Font": 6,
+        "Script": 47,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 1
+      },
+      "imageFormats": {
+        "png": 8,
+        "jpeg": 8,
+        "webp": 0,
+        "avif": 0,
+        "svg": 3,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 265637,
+        "jpeg": 3420316,
+        "webp": 0,
+        "avif": 0,
+        "svg": 53714,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 3685953,
+      "modernImageBytes": 0,
+      "originResponses": 96,
+      "weakCacheOrigin": 3,
+      "noCacheControlOrigin": 0,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655117.",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 3,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655117.2939240932464599609375",
+          "bytes": 81479,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "bytes": 85523,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 1299,
+        "maxDepth": 26,
+        "imgCount": 32,
+        "oversizedImages": [
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2025/05/MBA-7-Graduacja.jpg",
+            "natural": "2048x1365",
+            "displayed": "660x440",
+            "ratio": 3.1
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/04/APzeA_Depositphotos_1.jpg",
+            "natural": "1000x672",
+            "displayed": "412x277",
+            "ratio": 2.4
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/04/IO_Depositphotos_2.jpg",
+            "natural": "1000x667",
+            "displayed": "412x275",
+            "ratio": 2.4
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/04/MiKBK_Depositphotos_3.jpg",
+            "natural": "1000x667",
+            "displayed": "412x275",
+            "ratio": 2.4
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/04/Specjalistyczne_Depositphotos_4.jpg",
+            "natural": "1000x667",
+            "displayed": "412x275",
+            "ratio": 2.4
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/04/SiR_Depositphotos_5.jpg",
+            "natural": "1000x667",
+            "displayed": "412x275",
+            "ratio": 2.4
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/12/ABSI-TO-Depositphotos_339390938_XL.jpg",
+            "natural": "2000x1333",
+            "displayed": "682x454",
+            "ratio": 2.9
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/03/Ogolne-praktyczne-studiaDepositphotos_221374946_XL-scaled.jpg",
+            "natural": "2560x1709",
+            "displayed": "682x455",
+            "ratio": 3.8
+          }
+        ],
+        "oversizedCount": 8,
+        "emptyImgSrc": 0,
+        "scriptTags": 70,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "katalog-kierunkow": {
+      "id": "katalog-kierunkow",
+      "label": "Lista kierunków A–Z",
+      "path": "/studia-podyplomowe-lista-a-z/",
+      "requestsBeforeScroll": 100,
+      "requestsAfterScroll": 147,
+      "bytesBeforeScroll": 2626931,
+      "bytesAfterScroll": 4473489,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 121,
+        "h3": 8,
+        "other": 18
+      },
+      "byTypeBytes": {
+        "Document": 32845,
+        "Image": 2709831,
+        "Font": 463519,
+        "Script": 1063282,
+        "Stylesheet": 203073,
+        "XHR": 919,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 57,
+        "Font": 6,
+        "Script": 46,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 7,
+        "jpeg": 46,
+        "webp": 0,
+        "avif": 0,
+        "svg": 3,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 259279,
+        "jpeg": 2396830,
+        "webp": 0,
+        "avif": 0,
+        "svg": 53722,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 2656109,
+      "modernImageBytes": 0,
+      "originResponses": 131,
+      "weakCacheOrigin": 19,
+      "noCacheControlOrigin": 16,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 3,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "bytes": 85523,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 1513,
+        "maxDepth": 22,
+        "imgCount": 65,
+        "oversizedImages": [
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/APzeA_Depositphotos_357675384_XL-1024x689.jpg",
+            "natural": "1024x689",
+            "displayed": "310x208",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ABSI_Depositphotos_356455962_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/AWiD_Depositphotos_178286204_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/BZ_Depositphotos_498870494_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZBiHP_Depositphotos_176456408_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/BD_Depositphotos_296539438_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/CSI_Depositphotos_163606742_XL1-1024x682.jpg",
+            "natural": "1024x682",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2025/07/DDR-Data-driven-Manager_27011949_XL-1024x680.jpg",
+            "natural": "1024x680",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/02/DPZR-Depositphotos_356456514_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/SzN_Depositphotos_328962802_XL1-1024x681.jpg",
+            "natural": "1024x681",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/TiS_Depositphotos_164828528_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/UX_Depositphotos_250839238_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/12/ZJwBA-ZJwBL-Depositphotos_106183482_xl-2015-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2025/07/ZC-Zarzadzanei-Cyberbezpieczenstwem-Depositphotos_163607278_XL-1024x576.jpg",
+            "natural": "1024x576",
+            "displayed": "310x174",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZE_Depositphotos_598696072_XL-1024x681.jpg",
+            "natural": "1024x681",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZiDwSBP_Depositphotos_564881808_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/SiR_Depositphotos_174274678_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZJPP_Depositphotos_578265068_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZJwBA_Depositphotos_176270624_XL1-1024x678.jpg",
+            "natural": "1024x678",
+            "displayed": "310x205",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/Zoinido_Depositphotos_73932487_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          }
+        ],
+        "oversizedCount": 27,
+        "emptyImgSrc": 0,
+        "scriptTags": 67,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "dzial-informatyka": {
+      "id": "dzial-informatyka",
+      "label": "Kategoria Informatyka",
+      "path": "/kategoria-studiow/informatyka/",
+      "requestsBeforeScroll": 102,
+      "requestsAfterScroll": 114,
+      "bytesBeforeScroll": 2639046,
+      "bytesAfterScroll": 3167806,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 102,
+        "h3": 10,
+        "other": 2
+      },
+      "byTypeBytes": {
+        "Document": 28358,
+        "Image": 1408001,
+        "Font": 463593,
+        "Script": 1063936,
+        "Stylesheet": 202980,
+        "XHR": 918,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 23,
+        "Font": 6,
+        "Script": 47,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 6,
+        "jpeg": 13,
+        "webp": 0,
+        "avif": 0,
+        "svg": 3,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 258838,
+        "jpeg": 1095444,
+        "webp": 0,
+        "avif": 0,
+        "svg": 53719,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 1354282,
+      "modernImageBytes": 0,
+      "originResponses": 98,
+      "weakCacheOrigin": 3,
+      "noCacheControlOrigin": 0,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 3,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "bytes": 85523,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 1100,
+        "maxDepth": 22,
+        "imgCount": 31,
+        "oversizedImages": [
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ABSI_Depositphotos_356455962_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/BD_Depositphotos_296539438_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/CSI_Depositphotos_163606742_XL1-1024x682.jpg",
+            "natural": "1024x682",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2025/09/EAI-Depositphotos-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/GK_Depositphotos_164049030_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/IO_Depositphotos_313539636_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/MI_Depositphotos_274021754_XL1-1024x682.jpg",
+            "natural": "1024x682",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/07/PNTS_Depositphotos_202393900_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/SiSK_Depositphotos_173349232_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/UX_Depositphotos_250839238_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2025/07/ZC-Zarzadzanei-Cyberbezpieczenstwem-Depositphotos_163607278_XL-1024x576.jpg",
+            "natural": "1024x576",
+            "displayed": "310x174",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZPrIT_Depositphotos_185032130_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/ZSZ-SAP-HANA_Depositphotos_177914754_XL-1024x683.jpg",
+            "natural": "1024x683",
+            "displayed": "310x206",
+            "ratio": 3.3
+          }
+        ],
+        "oversizedCount": 13,
+        "emptyImgSrc": 0,
+        "scriptTags": 69,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "opis-kierunku": {
+      "id": "opis-kierunku",
+      "label": "Kierunek studiów (szczegóły)",
+      "path": "/studia-podyplomowe/cyberbezpieczenstwo-systemow-informatycznych/",
+      "requestsBeforeScroll": 102,
+      "requestsAfterScroll": 114,
+      "bytesBeforeScroll": 2118286,
+      "bytesAfterScroll": 2423576,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 104,
+        "h3": 8,
+        "other": 2
+      },
+      "byTypeBytes": {
+        "Document": 42733,
+        "Image": 735376,
+        "Font": 330057,
+        "Script": 1106857,
+        "Stylesheet": 207614,
+        "XHR": 919,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 18,
+        "Font": 4,
+        "Script": 53,
+        "Stylesheet": 34,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 11,
+        "jpeg": 3,
+        "webp": 0,
+        "avif": 0,
+        "svg": 3,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 257860,
+        "jpeg": 423806,
+        "webp": 0,
+        "avif": 0,
+        "svg": 53710,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 681666,
+      "modernImageBytes": 0,
+      "originResponses": 100,
+      "weakCacheOrigin": 3,
+      "noCacheControlOrigin": 0,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655138.",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png?doing_wp_",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 3,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655138.5815970897674560546875",
+          "bytes": 81479,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png?doing_wp_cron=1797655138.5687930583953857421875",
+          "bytes": 81479,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 1548,
+        "maxDepth": 31,
+        "imgCount": 24,
+        "oversizedImages": [
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/CSI_Depositphotos_163606742_XL1-1536x1023.jpg",
+            "natural": "1350x899",
+            "displayed": "630x420",
+            "ratio": 2.1
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2022/03/Dembowski-Kamil-e1701432396234-150x150.jpg",
+            "natural": "150x150",
+            "displayed": "65x65",
+            "ratio": 2.3
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2024/02/SiSK_Depositphotos_173349232_XL-1536x1025.jpg",
+            "natural": "1350x900",
+            "displayed": "310x207",
+            "ratio": 4.4
+          }
+        ],
+        "oversizedCount": 3,
+        "emptyImgSrc": 0,
+        "scriptTags": 71,
+        "stylesheetLinks": 34,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "kadra": {
+      "id": "kadra",
+      "label": "Kadra i trenerzy",
+      "path": "/kadra-trenerzy/",
+      "requestsBeforeScroll": 104,
+      "requestsAfterScroll": 258,
+      "bytesBeforeScroll": 3571869,
+      "bytesAfterScroll": 5345875,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 239,
+        "h3": 13,
+        "other": 6
+      },
+      "byTypeBytes": {
+        "Document": 80622,
+        "Image": 3214672,
+        "Font": 782694,
+        "Script": 1064073,
+        "Stylesheet": 202875,
+        "XHR": 919,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 162,
+        "Font": 11,
+        "Script": 47,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 40,
+        "jpeg": 120,
+        "webp": 0,
+        "avif": 0,
+        "svg": 1,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 2593993,
+        "jpeg": 603509,
+        "webp": 0,
+        "avif": 0,
+        "svg": 17170,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 3197502,
+      "modernImageBytes": 0,
+      "originResponses": 239,
+      "weakCacheOrigin": 7,
+      "noCacheControlOrigin": 4,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png?doing_wp_cron=1797655145.2",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655145.",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png?doing_wp_",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 3,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png?doing_wp_cron=1797655145.2112259864807128906250",
+          "bytes": 81479,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png?doing_wp_cron=1797655145.2111489772796630859375",
+          "bytes": 81479,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png?doing_wp_cron=1797655145.2112259864807128906250",
+          "bytes": 81479,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 4128,
+        "maxDepth": 22,
+        "imgCount": 282,
+        "oversizedImages": [],
+        "oversizedCount": 0,
+        "emptyImgSrc": 0,
+        "scriptTags": 69,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "aktualnosci": {
+      "id": "aktualnosci",
+      "label": "Aktualności (lista)",
+      "path": "/aktualnosci/",
+      "requestsBeforeScroll": 100,
+      "requestsAfterScroll": 102,
+      "bytesBeforeScroll": 2074371,
+      "bytesAfterScroll": 2082554,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 89,
+        "h3": 11,
+        "other": 2
+      },
+      "byTypeBytes": {
+        "Document": 21921,
+        "Image": 457922,
+        "Font": 330051,
+        "Script": 1063027,
+        "Stylesheet": 208694,
+        "XHR": 919,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 14,
+        "Font": 4,
+        "Script": 46,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 6,
+        "jpeg": 3,
+        "webp": 0,
+        "avif": 0,
+        "svg": 4,
+        "gif": 0,
+        "other": 1
+      },
+      "imageFormatBytes": {
+        "png": 4375,
+        "jpeg": 382644,
+        "webp": 0,
+        "avif": 0,
+        "svg": 70903,
+        "gif": 0,
+        "other": 0
+      },
+      "rasterImageBytes": 387019,
+      "modernImageBytes": 0,
+      "originResponses": 85,
+      "weakCacheOrigin": 1,
+      "noCacheControlOrigin": 0,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 1,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/09/MBA2026-grupowe-1-1536x1024.jpg",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 1,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/09/MBA2026-grupowe-1-1536x1024.jpg",
+          "bytes": 85523,
+          "status": 404
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 975,
+        "maxDepth": 22,
+        "imgCount": 21,
+        "oversizedImages": [
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/09/Doradztwo-ds-Energii-Aktualnosci-1536x1024.jpg",
+            "natural": "1350x900",
+            "displayed": "645x430",
+            "ratio": 2.1
+          },
+          {
+            "src": "https://podyplomowe.wsiz.edu.pl/wp-content/uploads/2026/09/Przedluzona-rekrutacja-1536x1085.jpg",
+            "natural": "1350x953",
+            "displayed": "645x456",
+            "ratio": 2.1
+          }
+        ],
+        "oversizedCount": 2,
+        "emptyImgSrc": 0,
+        "scriptTags": 64,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    },
+    "rekrutacja": {
+      "id": "rekrutacja",
+      "label": "Rekrutacja",
+      "path": "/rekrutacja/",
+      "requestsBeforeScroll": 88,
+      "requestsAfterScroll": 99,
+      "bytesBeforeScroll": 3225171,
+      "bytesAfterScroll": 3272163,
+      "byProtocol": {
+        "http/1.1": 0,
+        "h2": 77,
+        "h3": 20,
+        "other": 2
+      },
+      "byTypeBytes": {
+        "Document": 24905,
+        "Image": 1503718,
+        "Font": 582295,
+        "Script": 957446,
+        "Stylesheet": 202861,
+        "XHR": 918,
+        "Fetch": 20,
+        "Other": 0
+      },
+      "byTypeCount": {
+        "Document": 2,
+        "Image": 21,
+        "Font": 7,
+        "Script": 33,
+        "Stylesheet": 33,
+        "XHR": 1,
+        "Fetch": 2,
+        "Other": 0
+      },
+      "imageFormats": {
+        "png": 7,
+        "jpeg": 0,
+        "webp": 0,
+        "avif": 0,
+        "svg": 3,
+        "gif": 0,
+        "other": 11
+      },
+      "imageFormatBytes": {
+        "png": 1449902,
+        "jpeg": 0,
+        "webp": 0,
+        "avif": 0,
+        "svg": 53706,
+        "gif": 0,
+        "other": 110
+      },
+      "rasterImageBytes": 1449902,
+      "modernImageBytes": 0,
+      "originResponses": 73,
+      "weakCacheOrigin": 3,
+      "noCacheControlOrigin": 0,
+      "uncompressedTextCount": 0,
+      "uncompressedText": [],
+      "brokenRequestsCount": 3,
+      "brokenRequests": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "status": 404,
+          "type": "Image"
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "status": 404,
+          "type": "Image"
+        }
+      ],
+      "htmlAsImageCount": 13,
+      "htmlAsImage": [
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Vector1.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://podyplomowe.wsiz.edu.pl/podyplomowe.wsiz.edu.pl/wp-content/uploads/2023/11/Instagram_Glyph_White-1.png",
+          "bytes": 85523,
+          "status": 404
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&es=1&e=gtag.config&eid=2&u=AAAAAIAAAAAAAACA&ut=AAAI&h=Ag&tr=1googtag&ti=2googtag&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&es=1&e=gtm.js&eid=3&u=AAAAAIAAAAAAAACA&ut=AAAI&h=Ag&tr=1cl.1lcl.1hl.1lcl.1lcl.1lcl.1lcl.1lcl.1cl.1evl.1evl.1cl.1cl.1lcl.1lcl.1evl.1lcl.1cl.1cl.1evl.1lcl.1cl.1lcl.1lcl.1lcl.1lcl.1cl.1lcl.1lcl&ti=2cl.2lcl.2hl.2lcl.2lcl.2lcl.2lcl.2lcl.2cl.2evl.2evl.2cl.2cl.2lcl.2lcl.2evl.2lcl.2cl.2cl.2evl.2lcl.2cl.2lcl.2lcl.2lcl.2lcl.2cl.2lcl.2lcl&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&es=1&e=gtm.dom&eid=12&u=AAAAAIAAAAAAAACA&ut=AAAI&h=Ag&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&e=gtag.config&eid=2&u=AAAAAIAAAAAAAACA&ut=AAAI&h=Ag&tr=5googtag&ti=2googtag&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&e=gtm.js&eid=3&u=AAAAAIAAAAAAAACA&ut=AAAI&h=Ag&tr=5cl.5lcl.5hl.5lcl.5lcl.5lcl.5lcl.5lcl.5cl.5evl.5evl.5cl.5cl.5lcl.5lcl.5evl.5lcl.5cl.5cl.5evl.5lcl.5cl.5lcl.5lcl.5lcl.5lcl.5cl.5lcl.5lcl&ti=2cl.2lcl.2hl.2lcl.2lcl.2lcl.2lcl.2lcl.2cl.2evl.2evl.2cl.2cl.2lcl.2lcl.2evl.2lcl.2cl.2cl.2evl.2lcl.2cl.2lcl.2lcl.2lcl.2lcl.2cl.2lcl.2lcl&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&es=1&e=*&eid=18&u=AgAAAIAIAAAAAACA&ut=AAAI&h=Ag&tr=1gaawe.5gaawe&ti=2gaawe.2gaawe&z=0",
+          "bytes": 11,
+          "status": 200
+        },
+        {
+          "url": "https://www.googletagmanager.com/a?id=GTM-TBX4Q5M&v=3&t=t&pid=2118931242&gtm=45He6cg1v830772164za200zd830772164xf1&cv=39&rv=6cg1&tc=85&tag_exp=115616986~115938466~115938468~120385423~125040403~125040411&es=1&e=*&eid=24&u=AgAAAIAIAAAAAACA&ut=AAAI&h=Ag&tr=1gaawe.5gaawe&ti=2gaawe.2gaawe&z=0",
+          "bytes": 11,
+          "status": 200
+        }
+      ],
+      "externalHosts": [
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "pagead2.googlesyndication.com",
+        "region1.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "dom": {
+        "domNodes": 973,
+        "maxDepth": 22,
+        "imgCount": 18,
+        "oversizedImages": [],
+        "oversizedCount": 0,
+        "emptyImgSrc": 0,
+        "scriptTags": 48,
+        "stylesheetLinks": 33,
+        "hasWpRocketMarker": false
+      },
+      "securityHeaders": {
+        "hsts": null,
+        "csp": null,
+        "xFrameOptions": null,
+        "xContentTypeOptions": null,
+        "referrerPolicy": null,
+        "permissionsPolicy": null,
+        "server": "Apache",
+        "upgrade": null,
+        "docCacheControl": "max-age=0"
+      }
+    }
+  }
+}

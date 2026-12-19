@@ -1,0 +1,35 @@
+{
+  "profile": "desktop",
+  "id": "course-syllabus",
+  "label": "Rozwinięcie programu kierunku",
+  "steps": [
+    {
+      "name": "Otwarcie opisu kierunku",
+      "mode": "navigation",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 94,
+      "lcpMs": 1425,
+      "inpMs": null,
+      "tbtMs": 0,
+      "cls": 0.0262,
+      "fcpMs": 1063,
+      "ttfbMs": 43
+    },
+    {
+      "name": "Rozwinięcie sekcji programu",
+      "mode": "timespan",
+      "formFactor": "desktop",
+      "screenWidth": 1350,
+      "rttMs": 40,
+      "score": 96,
+      "lcpMs": null,
+      "inpMs": 35.7,
+      "tbtMs": 0,
+      "cls": 0.0883,
+      "fcpMs": null,
+      "ttfbMs": null
+    }
+  ]
+}
